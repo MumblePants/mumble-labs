@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mumble Labs</title>
+<meta name="theme-color" content="#14122b">
+<style>@font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin.woff2) format("woff2")}</style>
+<style>
+:root{
+  --bg:#14122b;--panel:#1f1c40;--panel2:#2a2655;--ink:#f4f2ff;--mute:#a9a3d6;
+  --accent:#ffcf3f;--go:#3ee0a1;--warn:#ff7a59;--line:#3a3570;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:14px;min-height:44px;padding:10px 18px;background:var(--panel2)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.big{background:var(--accent);color:#1a1530;font-weight:800;font-size:18px;padding:14px 24px}
+button.big.rec{background:var(--warn);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+select,input{font:inherit;font-size:16px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;max-width:760px;margin:0 auto}
+header h1{font-size:22px;margin:0;font-weight:800}
+header h1 span{color:var(--accent)}
+.streak{background:var(--panel);padding:6px 12px;border-radius:999px;font-weight:600;font-size:14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:0 18px 10px;max-width:760px;margin:0 auto}
+nav button{flex:none;background:transparent;border:1px solid var(--line);font-size:15px}
+nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+main{max-width:760px;margin:0 auto;padding:6px 18px 60px}
+section{display:none}
+section.on{display:block}
+h2{font-size:30px;line-height:1.1;margin:10px 0 6px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--panel);border-radius:20px;padding:18px;margin:0 0 14px}
+.prompt{font-size:22px;font-weight:600;line-height:1.35}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{text-align:left;padding:18px;border-radius:20px;background:var(--panel);min-height:120px;display:flex;flex-direction:column;gap:6px}
+.tile b{font-size:20px}
+.tile small{color:var(--mute);font-size:14px}
+.level{height:10px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:12px 0}
+.level i{display:block;height:100%;width:0;background:var(--go);transition:width .05s}
+.rate{display:flex;gap:8px;flex-wrap:wrap}
+.rate button{min-width:52px;font-weight:800;font-size:18px}
+.rate button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--accent);color:#1a1530}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.scale{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:6px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+audio{width:100%;margin-top:8px}
+.msg{font-size:18px;font-weight:600;color:var(--accent);min-height:1.5em}
+.hide{display:none!important}
+/* pace meter */
+.meter{position:relative;height:84px;margin:18px 0 4px}
+.track{position:absolute;left:44px;right:44px;top:34px;height:16px;border-radius:99px;background:linear-gradient(90deg,#5a8cff,var(--go) 40%,var(--go) 60%,var(--warn))}
+.zone{position:absolute;top:24px;height:36px;border:3px solid #fff;border-radius:12px;opacity:.85}
+.needle{position:absolute;top:10px;width:6px;height:64px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 12px #fff8;transition:left .25s ease-out}
+.end{position:absolute;top:22px;font-size:34px;line-height:1}
+.end.l{left:0}.end.r{right:0}
+.bigword{font-size:44px;font-weight:800;text-align:center;margin:6px 0}
+.read{font-size:21px;line-height:1.6}
+.read mark{background:none;color:var(--accent);font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--panel2);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:28px}
+.stat span{color:var(--mute);font-size:14px}
+.tap{width:100%;height:160px;font-size:26px;font-weight:800;border-radius:24px;background:var(--panel2);border:3px dashed var(--line);touch-action:manipulation;user-select:none}
+.tap:active{background:var(--accent);color:#1a1530}
+.dots{font-size:34px;text-align:center;letter-spacing:6px;min-height:46px;color:var(--accent)}
+label.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.note{color:var(--mute);font-size:14px}
+.history{list-style:none;padding:0;margin:0}
+.history li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mumble <span>Labs</span></h1>
+  <div class="streak" id="streak">0 day streak</div>
+</header>
+<nav id="nav">
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="clarity">Clarity Check</button>
+  <button data-go="pace">Snail to Rocket</button>
+  <button data-go="beat">Beat Tap</button>
+  <button data-go="parent">Parent</button>
+</nav>
+<main>
+
+<section id="home" class="on">
+  <h2>Be heard the first time.</h2>
+  <p class="sub">Five minutes a day. Pick one.</p>
+  <div class="tiles">
+    <button class="tile" data-go="clarity"><b>Clarity Check</b><small>Record, listen back, rate it, fix one thing, beat your first take.</small></button>
+    <button class="tile" data-go="pace"><b>Snail to Rocket</b><small>Read out loud and keep the needle in the green zone.</small></button>
+    <button class="tile" data-go="beat"><b>Beat Tap</b><small>Tap one beat for every syllable as you say the word.</small></button>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <b>Recent wins</b>
+    <ul class="history" id="recent"></ul>
+  </div>
+</section>
+
+<section id="clarity">
+  <h2>Clarity Check</h2>
+  <p class="sub">Say it, hear it, rate it. Then fix one thing and try again.</p>
+  <div class="card">
+    <div class="note">Say this out loud:</div>
+    <div class="prompt" id="cPrompt"></div>
+    <div class="row" style="margin-top:10px"><button id="cNew">Different line</button></div>
+  </div>
+  <div class="card" id="cStep1">
+    <b id="cTakeLabel">Take 1</b>
+    <div class="level"><i id="cLevel"></i></div>
+    <div class="row"><button class="big" id="cRec">Record</button><span class="note" id="cTimer"></span></div>
+  </div>
+  <div class="card hide" id="cRate1">
+    <b>Listen back. How clear was that?</b>
+    <audio id="cAud1" controls></audio>
+    <div class="rate" id="cR1" style="margin-top:12px"></div>
+    <div class="scale"><span>1 Mumble zone</span><span>5 Crystal clear</span></div>
+    <p style="margin:16px 0 8px"><b>What will you fix on the next take?</b></p>
+    <div class="chips" id="cFix"></div>
+    <div class="row" style="margin-top:14px"><button class="big" id="cGo2" disabled>Record take 2</button></div>
+  </div>
+  <div class="card hide" id="cRate2">
+    <b>Before and after</b>
+    <div class="compare">
+      <div><span class="note">Take 1</span><audio id="cA1" controls></audio></div>
+      <div><span class="note">Take 2</span><audio id="cA2" controls></audio></div>
+    </div>
+    <p style="margin:16px 0 8px"><b>How clear was take 2?</b></p>
+    <div class="rate" id="cR2"></div>
+    <div class="scale"><span>1 Mumble zone</span><span>5 Crystal clear</span></div>
+    <div class="row" style="margin-top:14px">
+      <button id="cStar">Keep take 2</button>
+      <button class="big" id="cDone" disabled>Done</button>
+    </div>
+    <p class="msg" id="cMsg"></p>
+  </div>
+</section>
+
+<section id="pace">
+  <h2>Snail to Rocket</h2>
+  <p class="sub">Read this out loud. Keep the needle in the white box, and take a real breath at every full stop.</p>
+  <div class="card">
+    <div class="meter" aria-hidden="true">
+      <span class="end l">🐌</span><span class="end r">🚀</span>
+      <div class="track"></div>
+      <div class="zone" id="pZone"></div>
+      <div class="needle" id="pNeedle" style="left:44px"></div>
+    </div>
+    <div class="bigword" id="pWord" aria-live="polite">Ready</div>
+    <div class="row" style="justify-content:center"><button class="big" id="pGo">Start</button><button id="pNew">Different passage</button></div>
+  </div>
+  <div class="card"><div class="read" id="pText"></div></div>
+  <div class="card hide" id="pResult">
+    <b>Your run</b>
+    <div class="stats" id="pStats"></div>
+    <p class="msg" id="pMsg"></p>
+  </div>
+</section>
+
+<section id="beat">
+  <h2>Beat Tap</h2>
+  <p class="sub">Say the word slowly and tap once for each beat (syllable). Slow speech has clear beats.</p>
+  <div class="card">
+    <div class="bigword" id="bWord"></div>
+    <div class="dots" id="bDots"></div>
+    <button class="tap" id="bTap">Tap each beat</button>
+    <div class="row" style="margin-top:12px;justify-content:center">
+      <button id="bClear">Clear</button><button class="big" id="bCheck">Check</button><button id="bSkip">Next word</button>
+    </div>
+    <p class="msg" id="bMsg" style="text-align:center"></p>
+  </div>
+  <p class="note">Score this session: <b id="bScore">0</b></p>
+</section>
+
+<section id="parent">
+  <h2>Parent area</h2>
+  <p class="sub">Settings and progress. (A PIN lock comes in a later version.)</p>
+  <div class="card">
+    <label class="set">Child's nickname <input id="sName" maxlength="20" autocomplete="off"></label>
+    <label class="set">Keep recordings for
+      <select id="sKeep"><option value="7">1 week</option><option value="30">1 month</option><option value="0">Until deleted</option></select></label>
+    <label class="set">Camera features (mirror game, coming soon) <input type="checkbox" id="sCam"></label>
+    <div class="set" style="display:block">
+      <b>Set the green zone</b>
+      <p class="note">Ask your child to read the passage on the Snail to Rocket screen at a calm, comfortable speed. Tap Calibrate, they read for about 20 seconds, and the green zone is set around that pace.</p>
+      <div class="row"><button id="sCal">Calibrate</button><span class="note" id="sZoneTxt"></span></div>
+    </div>
+  </div>
+  <div class="card">
+    <b>Progress</b>
+    <div class="stats" id="sStats"></div>
+    <ul class="history" id="sHist" style="margin-top:12px"></ul>
+  </div>
+  <div class="card">
+    <b>Tips for home</b>
+    <ul>
+      <li>Speak a little slower and more open yourself. Kids copy the room.</li>
+      <li>Agree on one discreet cue together, like a hand signal, and use it sparingly.</li>
+      <li>Praise clear moments: "I caught every word of that."</li>
+      <li>Never cue in front of friends. Keep it for practice and home.</li>
+    </ul>
+    <p class="note">This is a practice tool, not therapy. If clarity isn't improving, or you have other concerns, a speech-language therapist can assess properly.</p>
+  </div>
+  <div class="card">
+    <div class="row"><button id="sExport">Download progress backup</button><button id="sWipe">Delete everything</button></div>
+    <p class="note" id="sWipeMsg"></p>
+  </div>
+</section>
+</main>
+
+<script>
+{
+/* ---------- content (kept separate so new packs need no code changes) ---------- */
+const CONTENT = {
+  lines: [
+    "Can I please get a hot chocolate and a cheese scone?",
+    "Push left, I've got the flag, cover me!",
+    "Today I'm going to talk about why sharks are misunderstood.",
+    "My favourite thing about the weekend is sleeping in.",
+    "Does anyone know what time the bus leaves tomorrow?",
+    "The best pizza topping is pineapple, and I will not be taking questions.",
+    "I'll meet you at the front gate after practice.",
+    "Could you say that again? The music was really loud.",
+    "We need three more players for the team on Saturday.",
+    "I finished the project, but the printer jammed twice."
+  ],
+  passages: [
+    "Last summer we drove to the beach. The water was freezing, but we swam anyway. Afterwards, we ate fish and chips on the sand. A seagull stole my last chip. I was not impressed.",
+    "Volcanoes are openings in the earth's crust. When pressure builds up, hot rock, gas and ash can burst out. Auckland is built on a field of about fifty volcanoes. Luckily, none of them are erupting right now.",
+    "Welcome to my presentation. Today, I'll explain how video games are made. First, someone has an idea. Next, artists and coders build it. Finally, testers try to break it, so the players don't."
+  ],
+  words: [
+    ["basketball",3],["hamburger",3],["volcano",3],["helicopter",4],["watermelon",4],
+    ["kiwi",2],["television",4],["unbelievable",5],["tomorrow",3],["pineapple",3],
+    ["skateboard",2],["dinosaur",3],["spaghetti",3],["adventure",3],["conversation",4],
+    ["electricity",5],["imagination",5],["Wellington",3],["rugby",2],["microphone",3],
+    ["presentation",4],["controller",3],["understand",3],["photography",4],["temperature",4]
+  ],
+  fixes: ["Slower","Bigger mouth","Louder","Finish the words"]
+};
+
+/* ---------- storage ---------- */
+const KEY = "voicelab.v1";
+const blank = () => ({active:"p1", profiles:{p1:{name:"", keepDays:7, cameraOn:false, zone:{lo:2.8, hi:4.2}}}, log:[]});
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch(e) { S = blank(); }
+const P = () => S.profiles[S.active];
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+const logIt = (type, data) => { S.log.push({t:Date.now(), p:S.active, type, ...data}); save(); refresh(); };
+
+let dbp = null;
+function db(){
+  if (!dbp) dbp = new Promise((res, rej) => {
+    if (!window.indexedDB) return rej("no idb");
+    const r = indexedDB.open("voicelab", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("clips", {keyPath:"id"});
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+  return dbp;
+}
+async function clipPut(c){ try { const d = await db(); d.transaction("clips","readwrite").objectStore("clips").put(c); } catch(e) {} }
+async function clipsPrune(){
+  try {
+    const days = P().keepDays; if (!days) return;
+    const cut = Date.now() - days*864e5, d = await db();
+    const st = d.transaction("clips","readwrite").objectStore("clips");
+    st.openCursor().onsuccess = e => { const c = e.target.result; if (!c) return;
+      if (c.value.t < cut && !c.value.starred) c.delete(); c.continue(); };
+  } catch(e) {}
+}
+
+/* ---------- navigation ---------- */
+const $ = id => document.getElementById(id);
+function go(name){
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === name));
+  document.querySelectorAll("#nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === name));
+  if (name !== "pace") paceStop(false); else placeZone();
+  window.scrollTo(0,0);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+
+/* ---------- streak and history ---------- */
+const dayKey = t => { const d = new Date(t); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
+function streak(){
+  const days = new Set(S.log.filter(l => l.p === S.active).map(l => dayKey(l.t)));
+  let n = 0, gap = 0, d = new Date();
+  for (let i = 0; i < 400; i++) {
+    if (days.has(dayKey(d))) { n++; gap = 0; }
+    else if (i > 0) { gap++; if (gap > 1) break; } // one rest day allowed
+    d.setDate(d.getDate()-1);
+  }
+  return n;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function describe(l){
+  if (l.type === "clarity") return `Clarity Check: ${l.r1} → ${l.r2}` + (l.fix ? ` (${l.fix.toLowerCase()})` : "");
+  if (l.type === "pace") return `Snail to Rocket: ${l.inZone}% in the zone, ${l.pauses} pauses`;
+  if (l.type === "beat") return `Beat Tap: ${l.score} words`;
+  if (l.type === "calibrate") return `Green zone set (${l.lo.toFixed(1)}–${l.hi.toFixed(1)} beats/sec)`;
+  return l.type;
+}
+const when = t => new Date(t).toLocaleDateString("en-NZ", {weekday:"short", day:"numeric", month:"short"});
+function refresh(){
+  const n = streak();
+  $("streak").textContent = n + (n === 1 ? " day streak" : " day streak");
+  const mine = S.log.filter(l => l.p === S.active).slice().reverse();
+  const li = l => `<li><span>${esc(describe(l))}</span><span class="note">${when(l.t)}</span></li>`;
+  $("recent").innerHTML = mine.slice(0,5).map(li).join("") || `<li><span class="note">Nothing yet. Pick a game above.</span></li>`;
+  $("sHist").innerHTML = mine.slice(0,20).map(li).join("");
+  const cl = mine.filter(l => l.type === "clarity"), pc = mine.filter(l => l.type === "pace");
+  const avg = a => a.length ? (a.reduce((x,y)=>x+y,0)/a.length) : null;
+  const fmt = (v, s="") => v == null ? "–" : (Math.round(v*10)/10) + s;
+  $("sStats").innerHTML = [
+    [n, "day streak"],
+    [cl.length, "clarity checks"],
+    [fmt(avg(cl.slice(0,7).map(l => l.r2 - l.r1))), "avg rating gain (last 7)"],
+    [fmt(avg(pc.slice(0,7).map(l => l.inZone)), "%"), "time in green zone (last 7)"]
+  ].map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  const z = P().zone; $("sZoneTxt").textContent = `Current zone: ${z.lo.toFixed(1)}–${z.hi.toFixed(1)} beats per second`;
+}
+
+/* ---------- microphone ---------- */
+let ac = null, stream = null;
+async function mic(){
+  if (stream && stream.active) return stream;
+  if (!navigator.mediaDevices?.getUserMedia) throw new Error("This browser can't use the microphone here.");
+  stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:false}});
+  return stream;
+}
+function micOff(){ if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; }
+function analyser(s){
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  if (ac.state === "suspended") ac.resume();
+  const src = ac.createMediaStreamSource(s), an = ac.createAnalyser();
+  an.fftSize = 1024; src.connect(an);
+  const buf = new Float32Array(an.fftSize);
+  return { db(){ an.getFloatTimeDomainData(buf); let e = 0; for (const v of buf) e += v*v;
+                 return 10*Math.log10(e/buf.length + 1e-10); },
+           stop(){ try { src.disconnect(); } catch(e) {} } };
+}
+function micError(err, where){
+  where.textContent = "Microphone blocked. Allow mic access in the browser (the icon by the address bar), then try again.";
+  console.log(err);
+}
+
+/* ---------- Clarity Check ---------- */
+const C = {take:1, r1:0, r2:0, fix:"", url1:"", url2:"", blob2:null, rec:null, starred:false};
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function cReset(){
+  Object.assign(C, {take:1, r1:0, r2:0, fix:"", starred:false, blob2:null});
+  $("cPrompt").textContent = pick(CONTENT.lines);
+  $("cTakeLabel").textContent = "Take 1";
+  $("cStep1").classList.remove("hide"); $("cRate1").classList.add("hide"); $("cRate2").classList.add("hide");
+  $("cGo2").disabled = true; $("cDone").disabled = true; $("cMsg").textContent = ""; $("cStar").textContent = "Keep take 2";
+  renderRates(); renderFix();
+}
+function renderRates(){
+  for (const [id, k] of [["cR1","r1"],["cR2","r2"]])
+    $(id).innerHTML = [1,2,3,4,5].map(n => `<button data-r="${k}" data-n="${n}" aria-pressed="${C[k]===n}">${n}</button>`).join("");
+}
+function renderFix(){ $("cFix").innerHTML = CONTENT.fixes.map(f => `<button data-fix="${esc(f)}" aria-pressed="${C.fix===f}">${esc(f)}</button>`).join(""); }
+document.addEventListener("click", e => {
+  const r = e.target.closest("[data-r]");
+  if (r) { C[r.dataset.r] = +r.dataset.n; renderRates(); $("cGo2").disabled = !(C.r1 && C.fix); $("cDone").disabled = !C.r2; }
+  const f = e.target.closest("[data-fix]");
+  if (f) { C.fix = f.dataset.fix; renderFix(); $("cGo2").disabled = !(C.r1 && C.fix); }
+});
+$("cNew").onclick = cReset;
+$("cRec").onclick = async () => {
+  if (C.rec) { C.rec.stop(); return; }
+  let s; try { s = await mic(); } catch(err) { return micError(err, $("cTimer")); }
+  const chunks = [], mr = new MediaRecorder(s), an = analyser(s), t0 = Date.now();
+  C.rec = mr; $("cRec").textContent = "Stop"; $("cRec").classList.add("rec");
+  let raf;
+  const tick = () => { const d = an.db(); $("cLevel").style.width = Math.max(0, Math.min(100, (d+60)*1.8)) + "%";
+    const sec = (Date.now()-t0)/1000; $("cTimer").textContent = sec.toFixed(0) + "s";
+    if (sec > 20) mr.stop(); else raf = requestAnimationFrame(tick); };
+  tick();
+  mr.ondataavailable = e => chunks.push(e.data);
+  mr.onstop = () => {
+    cancelAnimationFrame(raf); an.stop(); micOff(); C.rec = null;
+    $("cRec").textContent = "Record"; $("cRec").classList.remove("rec"); $("cLevel").style.width = "0"; $("cTimer").textContent = "";
+    const blob = new Blob(chunks, {type: mr.mimeType || "audio/webm"}), url = URL.createObjectURL(blob);
+    clipPut({id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), t: Date.now(), p: S.active, take: C.take, prompt: $("cPrompt").textContent, blob, starred:false});
+    if (C.take === 1) { C.url1 = url; $("cAud1").src = url; $("cStep1").classList.add("hide"); $("cRate1").classList.remove("hide"); }
+    else { C.url2 = url; C.blob2 = blob; $("cA1").src = C.url1; $("cA2").src = url; $("cStep1").classList.add("hide"); $("cRate2").classList.remove("hide"); }
+  };
+  mr.start();
+};
+$("cGo2").onclick = () => {
+  C.take = 2; $("cTakeLabel").textContent = "Take 2: " + C.fix.toLowerCase();
+  $("cRate1").classList.add("hide"); $("cStep1").classList.remove("hide");
+};
+$("cStar").onclick = () => {
+  if (!C.blob2 || C.starred) return; C.starred = true;
+  clipPut({id: "star-" + Date.now(), t: Date.now(), p: S.active, take: 2, prompt: $("cPrompt").textContent, blob: C.blob2, starred:true});
+  $("cStar").textContent = "Kept ★";
+};
+$("cDone").onclick = () => {
+  logIt("clarity", {r1:C.r1, r2:C.r2, fix:C.fix});
+  const g = C.r2 - C.r1;
+  $("cMsg").textContent = g > 0 ? `Up ${g}. That's the fix working.` : g === 0 ? "Same score. Try the fix a bit bigger next time." : "Tricky one. Every take still counts.";
+  $("cDone").disabled = true;
+  setTimeout(cReset, 2500);
+};
+
+/* ---------- Snail to Rocket (syllable-rate estimate) ---------- */
+const MAXR = 8; // beats per second at the rocket end
+const PACE = {on:false, an:null, raf:0, calib:false};
+function placeZone(){
+  const z = P().zone, w = $("pZone").parentElement.clientWidth - 88;
+  $("pZone").style.left = (44 + w*z.lo/MAXR) + "px"; $("pZone").style.width = (w*(z.hi - z.lo)/MAXR) + "px";
+}
+function setNeedle(r){ const w = $("pZone").parentElement.clientWidth - 88; $("pNeedle").style.left = (44 + w*Math.min(r, MAXR)/MAXR) + "px"; }
+function renderPassage(){
+  const t = pick(CONTENT.passages);
+  $("pText").innerHTML = esc(t).replace(/([.,?!])/g, "<mark>$1</mark>");
+}
+$("pNew").onclick = renderPassage;
+async function paceStart(calib){
+  let s; try { s = await mic(); } catch(err) { return micError(err, $("pWord")); }
+  go("pace"); // safe: paceStop(false) only acts when running
+  Object.assign(PACE, {on:true, calib, an: analyser(s)});
+  $("pGo").textContent = "Stop"; $("pGo").classList.add("rec"); $("pResult").classList.add("hide");
+  $("pWord").textContent = calib ? "Calibrating: read calmly" : "Go!";
+  // detector state
+  let floor = -60, env = -90, rising = false, peak = -90, lastPeak = 0, peaks = [];
+  let voiced = [], silentSince = 0, talkedYet = false, pauses = 0, samples = 0, inZone = 0, sumRate = 0, rateN = 0;
+  const t0 = performance.now(); let prev = t0; let rs = 0;
+  const step = () => {
+    if (!PACE.on) return;
+    const now = performance.now(), d = PACE.an.db();
+    // noise floor: drops fast, rises slowly
+    if (d > -90) floor = Math.max(-80, d < floor ? d : floor + 0.05); // ignore digital silence
+    env = env*0.5 + d*0.5;
+    const speech = env > floor + 10;
+    voiced.push([now, speech, Math.min(100, now - prev)]); prev = now;
+    // peak picking: a syllable is a loud bump with a dip either side
+    if (env > peak) { peak = env; rising = true; }
+    else if (rising && peak - env > 3) {
+      if (peak > floor + 14 && now - lastPeak > 110) { peaks.push(now); lastPeak = now; }
+      rising = false; peak = env;
+    } else if (!rising) peak = Math.min(peak, env);
+    // pauses
+    if (speech) { if (talkedYet && silentSince && now - silentSince > 300) pauses++; silentSince = 0; talkedYet = true; }
+    else if (!silentSince) silentSince = now;
+    // rate over last 4s of voiced time
+    const win = now - 4000;
+    while (voiced.length && voiced[0][0] < win) voiced.shift();
+    while (peaks.length && peaks[0] < win) peaks.shift();
+    const vSec = voiced.reduce((a, v) => a + (v[1] ? v[2] : 0), 0) / 1000;
+    if (vSec > 0.8 && speech) {
+      rs = rs ? rs*0.92 + (peaks.length / vSec)*0.08 : peaks.length / vSec; const r = rs; // smoothed so the needle doesn't jitter
+      setNeedle(r); samples++; sumRate += r; rateN++;
+      const z = P().zone;
+      if (r >= z.lo && r <= z.hi) inZone++;
+      if (!PACE.calib) $("pWord").textContent = r < z.lo ? "Snail. Pick it up a bit" : r > z.hi ? "Rocket! Ease off" : "Just right";
+    }
+    if (PACE.calib && now - t0 > 20000) return paceStop(true);
+    PACE.raf = requestAnimationFrame(step);
+  };
+  PACE.finish = () => ({inZone: samples ? Math.round(inZone*100/samples) : 0, pauses, avg: rateN ? sumRate/rateN : 0, secs: (performance.now()-t0)/1000});
+  step();
+}
+function paceStop(show){
+  if (!PACE.on) return;
+  PACE.on = false; cancelAnimationFrame(PACE.raf); PACE.an.stop(); micOff();
+  $("pGo").textContent = "Start"; $("pGo").classList.remove("rec");
+  const res = PACE.finish();
+  if (!show) { $("pWord").textContent = "Ready"; return; }
+  if (PACE.calib) {
+    if (res.avg < 1) { $("pWord").textContent = "Didn't catch enough. Try again somewhere quieter."; return; }
+    const lo = Math.max(1.5, res.avg*0.85), hi = Math.min(7, res.avg*1.15);
+    P().zone = {lo, hi}; logIt("calibrate", {lo, hi}); placeZone();
+    $("pWord").textContent = "Green zone set"; go("parent"); return;
+  }
+  if (res.secs < 5) { $("pWord").textContent = "Ready"; return; }
+  logIt("pace", {inZone: res.inZone, pauses: res.pauses, avg: Math.round(res.avg*10)/10});
+  $("pWord").textContent = "Nice run";
+  $("pStats").innerHTML = [[res.inZone + "%", "time in the zone"], [res.pauses, "real pauses"], [Math.round(res.secs) + "s", "talking time"]]
+    .map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  $("pMsg").textContent = res.inZone >= 60 ? "Smooth. That's a pace people can follow." : "Good start. Try a breath at every yellow mark.";
+  $("pResult").classList.remove("hide");
+}
+$("pGo").onclick = () => PACE.on ? paceStop(true) : paceStart(false);
+$("sCal").onclick = () => { go("pace"); paceStart(true); };
+addEventListener("resize", () => { placeZone(); });
+
+/* ---------- Beat Tap ---------- */
+const B = {word:null, taps:0, score:0};
+function bNext(){ B.word = pick(CONTENT.words); B.taps = 0; $("bWord").textContent = B.word[0]; $("bDots").textContent = ""; $("bMsg").textContent = ""; }
+$("bTap").addEventListener("pointerdown", e => { e.preventDefault(); B.taps++; $("bDots").textContent = "●".repeat(B.taps); });
+$("bClear").onclick = () => { B.taps = 0; $("bDots").textContent = ""; $("bMsg").textContent = ""; };
+$("bSkip").onclick = bNext;
+$("bCheck").onclick = () => {
+  if (B.taps === B.word[1]) { B.score++; $("bScore").textContent = B.score; $("bMsg").textContent = `Yes! ${B.word[1]} beats.`;
+    if (B.score % 5 === 0) logIt("beat", {score: B.score}); setTimeout(bNext, 1200); }
+  else $("bMsg").textContent = B.taps < B.word[1] ? "Missed a beat. Say it slower and try again." : "One too many. Say it slower and try again.";
+};
+
+/* ---------- Parent settings ---------- */
+$("sName").value = P().name; $("sKeep").value = String(P().keepDays); $("sCam").checked = P().cameraOn;
+$("sName").oninput = e => { P().name = e.target.value; save(); };
+$("sKeep").onchange = e => { P().keepDays = +e.target.value; save(); clipsPrune(); };
+$("sCam").onchange = e => { P().cameraOn = e.target.checked; save(); };
+$("sExport").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], {type:"application/json"}));
+  a.download = "mumble-labs-progress.json"; a.click();
+};
+let wipeArmed = false;
+$("sWipe").onclick = async () => {
+  if (!wipeArmed) { wipeArmed = true; $("sWipe").textContent = "Tap again to delete everything"; return; }
+  S = blank(); save();
+  try { const d = await db(); d.transaction("clips","readwrite").objectStore("clips").clear(); } catch(e) {}
+  wipeArmed = false; $("sWipe").textContent = "Delete everything"; $("sWipeMsg").textContent = "All progress and recordings deleted.";
+  $("sName").value = ""; refresh(); placeZone();
+};
+
+/* ---------- start ---------- */
+cReset(); renderPassage(); bNext(); refresh(); clipsPrune();
+requestAnimationFrame(placeZone);
+}
+</script>
+</body>
+</html>
