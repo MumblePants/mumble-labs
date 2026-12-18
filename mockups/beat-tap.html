@@ -33,8 +33,8 @@ section{display:none}section.on{display:block}
 .fizzrow{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px}
 .fizz{flex:none;width:70px;height:84px}
 .bubble{position:relative;flex:1;background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:10px 14px;box-shadow:3px 3px 0 var(--ink);font-size:15px;line-height:1.35;min-height:52px}
-.bubble::before,.bubble::after{content:"";position:absolute;left:-15px;top:24px;border:9px solid transparent;border-right:14px solid var(--ink);border-left:0}
-.bubble::after{left:-9px;top:27px;border-width:6px 11px 6px 0;border-right-color:var(--paper)}
+.bubble.tail::before,.bubble.tail::after{content:"";position:absolute;left:-15px;top:24px;border:9px solid transparent;border-right:14px solid var(--ink);border-left:0}
+.bubble.tail::after{left:-9px;top:27px;border-width:6px 11px 6px 0;border-right-color:var(--paper)}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 /* map */
 .track{display:flex;flex-direction:column;gap:8px}
@@ -92,9 +92,6 @@ select{font:inherit;border:3px solid var(--ink);border-radius:12px;padding:6px 1
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="fizz" viewBox="0 0 120 140"><rect x="38" y="2" width="44" height="12" rx="6" fill="#fff" stroke="#1b1530" stroke-width="5"/><path d="M45 14 L45 52 L18 104 Q10 132 36 132 L84 132 Q110 132 102 104 L75 52 L75 14 Z" fill="#fff" stroke="#1b1530" stroke-width="5" stroke-linejoin="round"/><path d="M26 88 Q60 78 94 88 L102 104 Q110 130 84 130 L36 130 Q10 130 18 104 Z" fill="#2fcf7a"/><circle cx="48" cy="72" r="9" fill="#fff" stroke="#1b1530" stroke-width="4"/><circle cx="72" cy="72" r="9" fill="#fff" stroke="#1b1530" stroke-width="4"/><circle cx="50" cy="73" r="4" fill="#1b1530"/><circle cx="74" cy="73" r="4" fill="#1b1530"/><ellipse cx="60" cy="104" rx="13" ry="12" fill="#1b1530"/><ellipse cx="60" cy="110" rx="7" ry="4" fill="#ff5d8f"/></symbol>
-<symbol id="fizz-wide" viewBox="0 0 120 140"><rect x="38" y="2" width="44" height="12" rx="6" fill="#fff" stroke="#1b1530" stroke-width="5"/><path d="M45 14 L45 52 L18 104 Q10 132 36 132 L84 132 Q110 132 102 104 L75 52 L75 14 Z" fill="#fff" stroke="#1b1530" stroke-width="5" stroke-linejoin="round"/><path d="M26 88 Q60 78 94 88 L102 104 Q110 130 84 130 L36 130 Q10 130 18 104 Z" fill="#2fcf7a"/><circle cx="48" cy="68" r="8" fill="#1b1530"/><circle cx="72" cy="68" r="8" fill="#1b1530"/><ellipse cx="60" cy="104" rx="15" ry="19" fill="#1b1530"/></symbol>
-<symbol id="fizz-happy" viewBox="0 0 120 140"><rect x="38" y="2" width="44" height="12" rx="6" fill="#fff" stroke="#1b1530" stroke-width="5"/><path d="M45 14 L45 52 L18 104 Q10 132 36 132 L84 132 Q110 132 102 104 L75 52 L75 14 Z" fill="#fff" stroke="#1b1530" stroke-width="5" stroke-linejoin="round"/><path d="M26 88 Q60 78 94 88 L102 104 Q110 130 84 130 L36 130 Q10 130 18 104 Z" fill="#2fcf7a"/><path d="M40 72 q8 -10 16 0 M64 72 q8 -10 16 0" fill="none" stroke="#1b1530" stroke-width="5" stroke-linecap="round"/><path d="M44 100 q16 16 32 0" fill="none" stroke="#1b1530" stroke-width="6" stroke-linecap="round"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
@@ -104,12 +101,12 @@ select{font:inherit;border:3px solid var(--ink);border-radius:12px;padding:6px 1
 
 <!-- MAP -->
 <section id="map" class="on">
-  <div class="title"><h2>BEAT TAP</h2><button class="iconbtn" data-go="parent" aria-label="Parent area"><svg class="i"><use href="#i-gear"/></svg></button></div>
-  <div class="fizzrow"><svg class="fizz" role="img" aria-label="Fizz"><use href="#fizz"/></svg><div class="bubble" id="mapSays"></div></div>
+  <div class="title"><h2>BEAT TAP</h2><span class="chip" id="mapTitle"></span><button class="iconbtn" data-go="parent" aria-label="Parent area"><svg class="i"><use href="#i-gear"/></svg></button></div>
+  <div class="fizzrow"><div class="bubble" id="mapSays"></div></div>
   <div class="card">
     <h3>SPEED</h3>
     <div class="speeds" id="speeds"></div>
-    <p class="note" style="margin:8px 0 0">We train slower than everyday talk, then ease up. Fizz unlocks the next speed once a level is done at this one.</p>
+    <p class="note" style="margin:8px 0 0">We train slower than everyday talk, then ease up. The next speed opens once a level is done at this one.</p>
   </div>
   <div class="card">
     <h3>EXPERIMENTS</h3>
@@ -125,7 +122,7 @@ select{font:inherit;border:3px solid var(--ink);border-radius:12px;padding:6px 1
 <!-- WARM-UP -->
 <section id="warm">
   <div class="title"><button class="iconbtn" data-go="map" aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><h2>WARM-UP</h2><span class="chip" id="warmLvl"></span></div>
-  <div class="fizzrow"><svg class="fizz" id="warmFizz" role="img" aria-label="Fizz"><use href="#fizz"/></svg><div class="bubble" id="warmSays"></div></div>
+  <div class="fizzrow"><div class="bubble" id="warmSays"></div></div>
   <div class="wtabs" id="wtabs"></div>
   <div class="card" id="warmCard"></div>
   <button class="big" id="startBtn" style="width:100%">START EXPERIMENT</button>
@@ -152,13 +149,13 @@ select{font:inherit;border:3px solid var(--ink);border-radius:12px;padding:6px 1
     <p class="note" style="margin:6px 0 0" id="autoNote">Next sentence starts by itself. Tap Replay to stop and listen.</p>
   </div>
   </div>
-  <div class="fizzrow"><svg class="fizz" id="rFizz" role="img" aria-label="Fizz"><use href="#fizz"/></svg><div class="bubble" id="rSays"></div></div>
+  <div class="fizzrow"><div class="bubble" id="rSays"></div></div>
 </section>
 
 <!-- LEVEL DONE -->
 <section id="done">
   <div class="title"><h2 id="dTitle">LEVEL COMPLETE</h2></div>
-  <div class="fizzrow"><svg class="fizz" role="img" aria-label="Fizz smiling"><use href="#fizz-happy"/></svg><div class="bubble" id="dSays"></div></div>
+  <div class="fizzrow"><div class="bubble" id="dSays"></div></div>
   <div class="card">
     <h3>LAB REPLAY · YOUR BEST TAKE</h3>
     <div class="prompter short" id="dPrompter"><div class="inner" id="dInner"></div></div>
@@ -166,6 +163,7 @@ select{font:inherit;border:3px solid var(--ink);border-radius:12px;padding:6px 1
     <div class="row"><button class="big" id="dPlay">PLAY IT BACK</button></div>
     <p style="font-weight:700;margin:12px 0 4px">Listen for: even spacing, and every word ending you can hear.</p>
   </div>
+  <div class="card hide" id="dTitleCard" style="text-align:center"></div>
   <div class="card grad" id="dNext"></div>
   <div class="row"><button class="big" id="dGo">NEXT LEVEL</button><button data-go="map">Back to map</button></div>
 </section>
@@ -219,6 +217,9 @@ function go(id){ document.querySelectorAll("section").forEach(s => s.classList.t
   if (id === "map") drawMap(); if (id === "warm") startWarm(); }
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 
+const TITLES = [{at:1, name:"Bongo Banana"},{at:4, name:"Drum Wombat"},{at:7, name:"Thunder Kiwi"}];
+const SKILL = "keeping a steady pace people can follow";
+function titleFor(n){ let t = null; TITLES.forEach(x => { if (n >= x.at) t = x; }); return t; }
 /* ---------- audio (soft tick only, never a reward sound) ---------- */
 let AC = null;
 function ac(){ if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); return AC; }
@@ -241,7 +242,7 @@ function drawMap(){
     b.disabled = !!s.locked; b.onclick = () => { S.step = i; go("warm"); }; st.append(b); });
   const gs = $("guideSeg"); gs.textContent = "";
   [["full","Full guide"],["part","First 3 words"],["none","No guide"]].forEach(([k, l]) => { const b = el("button", null, l); b.setAttribute("aria-pressed", S.guide === k); b.onclick = () => { S.guide = k; drawMap(); }; gs.append(b); });
-  const d = Object.keys(S.done).length;
+  const d = Object.keys(S.done).length; const tt = titleFor(d); $("mapTitle").textContent = tt ? tt.name : "No title yet";
   $("mapSays").innerHTML = d ? `<b>Nice work in the lab.</b> ${d} experiment${d>1?"s":""} done. Pick the next one, or try a faster speed.` : `<b>Kia ora! Beat Tap trains your pace.</b> Words light up one at a time. Tap once for each word and read it out loud in time.`;
 }
 
@@ -251,13 +252,13 @@ function stopAll(){ warmTimers.forEach(t => { clearTimeout(t); clearInterval(t);
 function startWarm(){
   $("warmLvl").textContent = SPEEDS[S.speed].wpm + " wpm";
   const tabs = $("wtabs"); tabs.textContent = "";
-  [["tap","Tap along"],["copy","Copy Fizz"],["vowel","Big mouth"]].forEach(([k, l]) => { const b = el("button", null, l); b.setAttribute("aria-pressed", warmMode === k); b.onclick = () => { warmMode = k; stopAll(); startWarm(); }; tabs.append(b); });
+  [["tap","Tap along"],["copy","Copy the beat"],["vowel","Big mouth"]].forEach(([k, l]) => { const b = el("button", null, l); b.setAttribute("aria-pressed", warmMode === k); b.onclick = () => { warmMode = k; stopAll(); startWarm(); }; tabs.append(b); });
   const c = $("warmCard"); c.textContent = "";
   if (warmMode === "tap") warmTap(c); else if (warmMode === "copy") warmCopy(c); else warmVowel(c);
 }
 function warmTap(c){
   $("warmSays").innerHTML = "<b>Just tap, no talking yet.</b> Tap when each circle lights up. Feel the speed in your finger.";
-  $("warmFizz").innerHTML = '<use href="#fizz"/>';
+  
   const beats = el("div", "beats"); for (let i = 0; i < 4; i++) beats.append(el("i"));
   const pad = el("button", "tap", "TAP"); const fb = el("p", "count", "");
   c.append(beats, pad, fb);
@@ -269,15 +270,15 @@ function warmTap(c){
       fb.textContent = (cv < 0.15 ? "Steady" : cv < 0.3 ? "Nearly steady" : "Bit bumpy") + " · " + (Math.abs(w - SPEEDS[S.speed].wpm) / SPEEDS[S.speed].wpm < S.tol ? "on speed" : w > SPEEDS[S.speed].wpm ? "a bit fast" : "a bit slow"); } };
 }
 function warmCopy(c){
-  $("warmFizz").innerHTML = '<use href="#fizz"/>';
+  
   const beats = el("div", "beats"); const fb = el("p", "count", ""); const pad = el("button", "tap", "YOUR TURN"); c.append(beats, fb, pad);
   const PATS = [[1,1,1,1],[1,1,0,1,1],[1,0,1,1,1],[1,1,1,0,1],[1,1,0,1,0,1]];
   let pat, taps = [], listening = false;
   const round = () => {
     pat = PATS[Math.floor(Math.random() * PATS.length)]; taps = []; listening = false; pad.disabled = true;
     beats.textContent = ""; pat.forEach(p => beats.append(el("i", p ? "" : "gap")));
-    $("warmSays").innerHTML = "<b>Watch and listen.</b> Fizz taps a rhythm. Gaps are rests. Then copy it.";
-    fb.textContent = "Fizz's turn"; const b = beatSec();
+    $("warmSays").innerHTML = "<b>Watch and listen.</b> The lab taps a rhythm. Gaps are rests. Then copy it.";
+    fb.textContent = "Listen…"; const b = beatSec();
     pat.forEach((p, i) => warmTimers.push(setTimeout(() => { [...beats.children].forEach((d, j) => d.classList.toggle("lit", j === i && p)); if (p && AC) tickAt(ac().currentTime + 0.01); }, (i + 0.5) * b * 1000)));
     warmTimers.push(setTimeout(() => { [...beats.children].forEach(d => d.classList.remove("lit")); fb.textContent = "Your turn"; listening = true; pad.disabled = false; }, (pat.length + 1) * b * 1000));
   };
@@ -293,7 +294,7 @@ function warmCopy(c){
   ac(); round();
 }
 function warmVowel(c){
-  $("warmFizz").innerHTML = '<use href="#fizz-wide"/>';
+  
   $("warmSays").innerHTML = "<b>Open wide like a puppet.</b> Say each sound big and long while the bar fills. Feel your jaw drop.";
   const V = ["AH","OH","AW","EE","OO","MA","PA","BA"]; const v = el("div", "vowel"); const bar = el("div", "vbar"); const fill = el("i"); bar.append(fill); c.append(v, bar);
   let i = 0, t0 = 0; const DUR = 2200;
@@ -348,7 +349,7 @@ function startRound(){
   const at = []; let b = 0; toks.forEach(t => { at.push(b); b += 1 + t.rest; });
   R = {toks, spans, rests, at, taps:[], t0:null, guide:S.guide, beat:beatSec(), done:false, rec:null, chunks:[], loud:[], audioUrl:null, text};
   $("after").classList.add("hide"); $("tapPad").classList.remove("hide"); $("tapPad").disabled = false; drawProg();
-  $("rFizz").innerHTML = '<use href="#fizz"/>';
+  
   if (S.rec) startRec();
   if (R.guide === "none") {
     $("count").textContent = "Tap the first word when you're ready. You set the pace.";
@@ -422,7 +423,7 @@ function finish(){
   else if (!steadyOK) tip = "<b>Nearly.</b> Try to make every gap the same, like a clock.";
   else if (!restsOK) tip = "<b>So close.</b> Take a real breath on the dots.";
   else tip = "<b>Nearly.</b> Make the underlined word stronger.";
-  $("rSays").innerHTML = tip; $("rFizz").innerHTML = good ? '<use href="#fizz-happy"/>' : '<use href="#fizz"/>';
+  $("rSays").innerHTML = tip; 
   $("after").classList.remove("hide"); $("tapPad").classList.add("hide"); drawProg();
   $("replayBtn").textContent = R.audioUrl ? "Replay with voice" : "Replay";
   const last = level.idx >= ROUNDS() - 1; $("nextBtn").textContent = last ? "FINISH" : "NEXT";
@@ -453,7 +454,13 @@ function endLevel(){
   const good = level.results.filter(r => r && r.good).length, need = NEED(), passed = good >= need;
   go("done");
   $("dTitle").textContent = passed ? "LEVEL COMPLETE" : "NEARLY THERE";
+  const before = titleFor(Object.keys(S.done).length);
   if (passed) S.done[level.step] = true;
+  const after = titleFor(Object.keys(S.done).length), tc = $("dTitleCard"); tc.textContent = "";
+  tc.classList.toggle("hide", !after || after === before);
+  if (after && after !== before) { tc.append(el("div", "note", "New lab title"), el("div", "h", after.name)); tc.lastChild.style.fontSize = "34px";
+    const sk = el("div"); sk.style.cssText = "font-weight:700;margin-top:6px"; sk.textContent = "✓ Skill built: " + SKILL; tc.append(sk);
+    const nxt = TITLES.find(x => x.at > Object.keys(S.done).length); tc.append(el("div", "note", nxt ? "Next title: " + nxt.name : "Top title for now. Keep levelling up at faster speeds.")); }
   const cand = level.results.filter(Boolean).sort((a, b) => (b.good - a.good) || (a.cv - b.cv));
   const best = cand[0];
   $("dSays").innerHTML = passed ? `<b>${good} out of ${ROUNDS()} steady and clear.</b> Before we move on, listen to your best take. This is what good pace sounds like.` : `<b>${good} out of ${ROUNDS()} this time.</b> You need ${need}. Listen to your best take, then have another go.`;
