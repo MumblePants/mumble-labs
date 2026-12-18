@@ -59,12 +59,12 @@ section.on{display:block}
 .bar{height:14px;background:#3a3266;border-radius:99px;margin-top:6px;overflow:hidden;border:2px solid #fff}
 .bar i{display:block;height:100%;background:var(--green);transition:width .4s}
 
-/* Fizz + speech bubbles */
-.fizzrow{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px}
-.fizz{flex:none;width:74px;height:88px}
+/* speech bubbles: the lab talks */
 .bubble{position:relative;flex:1;background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:10px 14px;box-shadow:3px 3px 0 var(--ink);font-size:15px;line-height:1.35}
-.bubble::before,.bubble::after{content:"";position:absolute;left:-15px;top:24px;border:9px solid transparent;border-right:14px solid var(--ink);border-left:0}
-.bubble::after{left:-9px;top:27px;border-width:6px 11px 6px 0;border-right-color:var(--paper)}
+.bubble::before,.bubble::after{content:"";position:absolute;left:28px;bottom:-17px;border:9px solid transparent;border-top:15px solid var(--ink);border-bottom:0}
+.bubble::after{left:31px;bottom:-10px;border:6px solid transparent;border-top:11px solid var(--paper);border-bottom:0}
+.bubble.lab{margin:0 0 26px;font-size:16px}
+.bubble.lab .who{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--mute);margin-bottom:2px}
 .bubble.up{margin-bottom:12px}
 .bubble.up::before{left:auto;right:44px;top:auto;bottom:-17px;border:9px solid transparent;border-top:15px solid var(--ink);border-bottom:0}
 .bubble.up::after{left:auto;right:47px;top:auto;bottom:-10px;border:6px solid transparent;border-top:11px solid var(--paper);border-bottom:0}
@@ -84,21 +84,27 @@ section.on{display:block}
 .bonus{margin-top:6px;background:#fff4c7;border:2px solid var(--ink);border-radius:12px;padding:6px 10px;font-size:14px;font-weight:600}
 
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.skill{border:2px solid var(--ink);border-radius:14px;padding:8px 2px;text-align:center;font-size:14px}
-.skill b{display:block}
-.pips{display:flex;justify-content:center;gap:4px;margin:4px 0 2px}
-.pip{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--paper)}
-.pip.bronze{background:#d08a4c}.pip.silver{background:#9aa3b5}.pip.gold{background:#ffc21a}
-.skill small{font-size:12px;font-weight:600}
-.tiers{display:flex;gap:6px;margin-top:6px}
-.tiers span{flex:1;border:2px solid var(--ink);border-radius:10px;padding:4px 0;text-align:center;font-size:12px;font-weight:800;background:var(--paper)}
-.tiers span.bronze{background:#e9b98c}.tiers span.silver{background:#c3cad8}.tiers span.gold{background:#ffd86b}
-.sk{padding:10px 0;border-bottom:2px solid var(--line)}
+.titles{list-style:none;margin:0;padding:0}
+.titles li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:2px dashed var(--line)}
+.titles li:last-child{border-bottom:0}
+.badge{width:40px;height:40px;flex:none;border-radius:50%;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:"Lilita One","Arial Black",sans-serif;font-size:17px;color:var(--ink)}
+.badge.none{background:var(--paper);border-style:dashed}
+.titles .t{flex:1;line-height:1.2}
+.titles .t b{display:block}
+.titles .t small{font-size:13px;color:var(--mute);font-weight:600}
+.built{display:flex;align-items:flex-start;gap:6px;font-size:14px;font-weight:600;margin-top:4px}
+.built svg{flex:none;width:18px;height:18px;stroke:var(--dkgreen);stroke-width:3.5;margin-top:1px}
+.sk{padding:12px 0;border-bottom:2px solid var(--line)}
 .sk:last-child{border-bottom:0}
+.sk .head{display:flex;align-items:center;gap:10px}
+.sk .head .t{flex:1;line-height:1.2}
+.sk .head .t small{display:block;font-size:13px;color:var(--mute);font-weight:600}
 .sk .next{font-size:13px;margin-top:6px}
-.grad{border:3px dashed var(--ink);border-radius:20px;background:var(--cream);padding:12px 14px;display:flex;align-items:center;gap:12px;margin:0 0 16px}
-.grad.got{border-style:solid;background:#fff4c7;box-shadow:5px 5px 0 var(--ink)}
+.sk .bar{background:#eee6c8;border-color:var(--ink);height:12px}
+.sk .bar i{background:var(--blue)}
+.ladder{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.ladder span{border:2px solid var(--ink);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;background:var(--paper)}
+.ladder span.got{background:var(--yellow)}
 .chal{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:15px}
 .chal input{flex:none}
 .chal.locked{color:var(--mute)}
@@ -115,9 +121,8 @@ section.on{display:block}
 audio{width:100%;margin-top:6px}
 .meterbar{height:12px;background:#eee6c8;border-radius:99px;overflow:hidden;margin:10px 0;border:2px solid var(--ink)}
 .meterbar i{display:block;height:100%;width:0;background:var(--green);transition:width .05s}
-.fizzline{display:flex;align-items:flex-end;gap:10px;margin:4px 0 16px}
-.fizzline .fizz{width:62px;height:74px}
-.fizzline .bubble{margin-bottom:8px}
+li.win{display:block!important;background:#fff4c7;border:2px solid var(--ink)!important;border-radius:14px;padding:8px 10px!important;margin:6px 0}
+li.win b{display:block;font-size:17px}
 
 /* pace meter */
 .meter{position:relative;height:76px;margin:6px 0 0}
@@ -169,28 +174,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stro
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="fizz" viewBox="0 0 120 140">
-      <rect x="38" y="2" width="44" height="12" rx="6" fill="#fff" stroke="#1b1530" stroke-width="5"/>
-      <path d="M45 14 L45 52 L18 104 Q10 132 36 132 L84 132 Q110 132 102 104 L75 52 L75 14 Z" fill="#fff" stroke="#1b1530" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M26 88 Q60 78 94 88 L102 104 Q110 130 84 130 L36 130 Q10 130 18 104 Z" fill="#2fcf7a"/>
-      <circle cx="48" cy="72" r="9" fill="#fff" stroke="#1b1530" stroke-width="4"/><circle cx="72" cy="72" r="9" fill="#fff" stroke="#1b1530" stroke-width="4"/>
-      <circle cx="50" cy="73" r="4" fill="#1b1530"/><circle cx="74" cy="73" r="4" fill="#1b1530"/>
-      <ellipse cx="60" cy="104" rx="13" ry="12" fill="#1b1530"/><ellipse cx="60" cy="110" rx="7" ry="4" fill="#ff5d8f"/>
-    </symbol>
-    <symbol id="fizz-wide" viewBox="0 0 120 140">
-      <rect x="38" y="2" width="44" height="12" rx="6" fill="#fff" stroke="#1b1530" stroke-width="5"/>
-      <path d="M45 14 L45 52 L18 104 Q10 132 36 132 L84 132 Q110 132 102 104 L75 52 L75 14 Z" fill="#fff" stroke="#1b1530" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M26 88 Q60 78 94 88 L102 104 Q110 130 84 130 L36 130 Q10 130 18 104 Z" fill="#2fcf7a"/>
-      <circle cx="48" cy="68" r="8" fill="#1b1530"/><circle cx="72" cy="68" r="8" fill="#1b1530"/>
-      <ellipse cx="60" cy="104" rx="15" ry="19" fill="#1b1530"/>
-    </symbol>
-    <symbol id="fizz-happy" viewBox="0 0 120 140">
-      <rect x="38" y="2" width="44" height="12" rx="6" fill="#fff" stroke="#1b1530" stroke-width="5"/>
-      <path d="M45 14 L45 52 L18 104 Q10 132 36 132 L84 132 Q110 132 102 104 L75 52 L75 14 Z" fill="#fff" stroke="#1b1530" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M26 88 Q60 78 94 88 L102 104 Q110 130 84 130 L36 130 Q10 130 18 104 Z" fill="#2fcf7a"/>
-      <path d="M40 72 q8 -10 16 0 M64 72 q8 -10 16 0" fill="none" stroke="#1b1530" stroke-width="5" stroke-linecap="round"/>
-      <path d="M44 100 q16 16 32 0" fill="none" stroke="#1b1530" stroke-width="6" stroke-linecap="round"/>
-    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
     <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3v6L4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2L15 9V3M8 3h8"/></symbol>
     <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
     <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 1 8-8"/><path d="M12 12l5-4"/></symbol>
@@ -219,19 +203,17 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stro
     <div class="top"><b class="h" style="font-size:19px" id="lvName">LEVEL 1 · Lab Intern</b><span id="lvXp">0 / 100 XP</span></div>
     <div class="bar"><i id="lvBar" style="width:0"></i></div>
   </div>
-  <div class="fizzrow">
-    <svg class="fizz" role="img" aria-label="Fizz, the lab mascot"><use href="#fizz"/></svg>
-    <div class="bubble" id="fizzSays" aria-live="polite"></div>
-  </div>
+  <div class="bubble lab"><div class="who"><svg class="i" style="width:16px;height:16px"><use href="#i-chat"/></svg>THE LAB SAYS</div><div id="labSays" aria-live="polite"></div></div>
   <div class="card notebook">
     <div class="hd"><h3 id="expNo">EXPERIMENT #1</h3><span class="note" id="expDate"></span></div>
+    <div style="font-weight:800;margin:-2px 0 2px" id="expName"></div>
     <div id="tasks"></div>
     <div class="bonus" id="bonusLine">All 3 today = <b>+30 bonus XP</b></div>
   </div>
   <div class="card">
-    <div class="row" style="justify-content:space-between;align-items:baseline"><h3>ROAD TO LAB GRADUATE</h3><span class="note" style="font-weight:800;color:var(--ink)" id="gradCount"></span></div>
-    <div class="skills" id="skillMini"></div>
-    <button data-go="skills" style="margin-top:10px">See what unlocks next</button>
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h3>YOUR TITLES</h3><span class="note" style="font-weight:800;color:var(--ink)" id="titleCount"></span></div>
+    <ul class="titles" id="titleMini"></ul>
+    <button data-go="skills" style="margin-top:10px">All skills and titles</button>
   </div>
 </section>
 
@@ -251,7 +233,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stro
     <div class="scale"><span>Mumble zone</span><span>Crystal clear</span></div>
     <h3 style="margin-top:16px">PICK ONE FIX FOR TAKE 2</h3>
     <div class="chips" id="cFix"></div>
-    <div class="fizzline hide" id="cTipRow" style="margin-top:14px"><svg class="fizz" role="img" aria-label="Fizz"><use href="#fizz-wide"/></svg><div class="bubble" id="cTip"></div></div>
+    <div class="bubble lab hide" id="cTipRow" style="margin-top:14px"><div class="who"><svg class="i" style="width:16px;height:16px"><use href="#i-chat"/></svg>LAB TIP</div><div id="cTip"></div></div>
     <div class="row" style="margin-top:6px"><button class="big" id="cGo2" disabled>Record take 2</button></div>
   </div>
   <div class="card hide" id="cRate2">
@@ -269,7 +251,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stro
     </div>
   </div>
   <div class="card hide" id="cResult">
-    <div class="fizzline" style="margin:0"><svg class="fizz" role="img" aria-label="Fizz smiling"><use href="#fizz-happy"/></svg><div class="bubble" id="cMsg"></div></div>
+    <div class="bubble lab" style="margin-bottom:20px"><div id="cMsg"></div></div>
     <ul class="xplist" id="cXp"></ul>
     <div class="row" style="margin-top:12px"><button class="big" id="cAgain">Another line</button><button data-go="home">Back to the lab</button></div>
   </div>
@@ -292,7 +274,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stro
   <div class="gobtn"><button class="round" id="pGo"><svg class="i" style="width:30px;height:30px"><use href="#i-mic"/></svg><span>START</span></button></div>
   <div class="row" style="justify-content:center;margin:0 0 16px"><button id="pNew">Different passage</button></div>
   <div class="card hide" id="pResult">
-    <div class="fizzline" style="margin:0 0 10px"><svg class="fizz" role="img" aria-label="Fizz smiling"><use href="#fizz-happy"/></svg><div class="bubble" id="pMsg"></div></div>
+    <div class="bubble lab" style="margin-bottom:24px"><div id="pMsg"></div></div>
     <div class="stats" id="pStats"></div>
     <ul class="xplist" id="pXp"></ul>
   </div>
@@ -310,12 +292,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stro
       <button id="bClear">Clear</button><button class="big" id="bCheck">Check</button><button id="bSkip">Next word</button>
     </div>
     <p class="msg" id="bMsg" style="text-align:center"></p>
+    <ul class="xplist" id="bXp"></ul>
   </div>
 </section>
 
 <section id="skills">
-  <div class="title"><button class="iconbtn" data-go="home" aria-label="Back to the lab"><svg class="i"><use href="#i-back"/></svg></button><h2 class="h">ROAD TO LAB GRADUATE</h2></div>
-  <div class="grad" id="gradCard"></div>
+  <div class="title"><button class="iconbtn" data-go="home" aria-label="Back to the lab"><svg class="i"><use href="#i-back"/></svg></button><h2 class="h">SKILLS AND TITLES</h2></div>
+  <p class="sub">Every title stands for a real speaking skill. Keep practising to climb each ladder.</p>
   <div class="card" id="skillList"></div>
   <div class="card">
     <h3>REAL-WORLD CHALLENGES</h3>
@@ -400,43 +383,58 @@ const CONTENT = {
   fixes: ["Slower","Bigger mouth","Louder","Finish the words"],
   fixTips: {
     "Slower": "Leave a tiny gap between each word. It will feel slow to you. It sounds normal to everyone else.",
-    "Bigger mouth": "Drop your jaw on the long sounds, like me. Big mouth, clear words.",
+    "Bigger mouth": "Drop your jaw on the long sounds. Big mouth, clear words. Yes, you'll look a bit like a hippo.",
     "Louder": "Breathe in first, then aim your voice at the back wall.",
     "Finish the words": "Make the last sound of every word land, like the t in \"got\"."
   },
-  /* Levels: XP needed for each level (index = level - 1). Ranks are names only. */
-  levels: [0, 100, 250, 450, 700, 1000, 1400, 1900, 2500, 3200],
+  /* Levels never run out: level n starts at 25*n*(n+3) XP. Ranks repeat with II, III... after the last. */
   ranks: ["Lab Intern","Junior Tester","Sound Scientist","Mumble Buster","Clarity Engineer","Voice Inventor","Head of Research","Lab Legend"],
   /* XP rules: fixed and shown up front, never random */
   xp: { clarity: 20, clarityImproved: 10, paceBase: 10, pacePerTenPct: 2, paceBreaths: 5, beatPerFive: 25, dailyBonus: 30 },
-  /* Skills: tiers are checked against the practice log. "test" gets the stats object. */
+  /* Skills. Each one counts something from the practice log (count gets the stats object).
+     Title k (from 0) needs (k+1)(k+2)/2 of them: 1, 3, 6, 10, 15, ... so the ladder never ends.
+     Titles are silly on purpose; "built" says the real skill behind them. */
   skills: [
-    { id:"pace", name:"Pace", game:"Snail to Rocket", tiers:[
-      { need:"Finish a reading with 40% or more in the zone", test:s => s.paceRuns(40) >= 1 },
-      { need:"60% in the zone on 3 different days", test:s => s.paceDays(60) >= 3 },
-      { need:"70% in the zone on 5 different days", test:s => s.paceDays(70) >= 5 } ]},
-    { id:"clarity", name:"Clarity", game:"Clarity Check", tiers:[
-      { need:"Finish your first Clarity Check", test:s => s.clarity.length >= 1 },
-      { need:"Rate take 2 higher on 5 different days", test:s => s.improvedDays >= 5 },
-      { need:"Rate take 2 a 4 or 5 on 5 different days", test:s => s.clearDays >= 5 } ]},
-    { id:"beat", name:"Beats", game:"Beat Tap", tiers:[
-      { need:"Get 5 words right", test:s => s.beatWords >= 5 },
-      { need:"10 words in a row", test:s => s.beatBest >= 10 },
-      { need:"20 words in a row", test:s => s.beatBest >= 20 } ]},
-    { id:"mouth", name:"Mouth", game:"Mirror Mouth", soon:true, tiers:[
-      { need:"Coming soon" },{ need:"Coming soon" },{ need:"Coming soon" } ]}
+    { id:"mouth", name:"Big mouth", built:"talking clearly with your mouth wide open",
+      unit:"Clarity Checks where \"Bigger mouth\" made take 2 better", count:s => s.fixWins("Bigger mouth"),
+      titles:["Fly Catcher","Fly Poo Eater","Hippo Yawner","Whale Gulper","Black Hole Mouth"] },
+    { id:"slow", name:"Slow down", built:"talking at a pace people can follow",
+      unit:"Snail to Rocket readings with 60% or more in the zone, or \"Slower\" wins", count:s => s.paceRuns(60) + s.fixWins("Slower"),
+      titles:["Snail Whisperer","Sloth Boss","Tortoise Overlord","Glacier Commander","Continental Drift"] },
+    { id:"breath", name:"Breathe", built:"taking a real breath at full stops",
+      unit:"readings with 5 or more real breaths", count:s => s.breathRuns(5),
+      titles:["Puffer Fish","Walrus Breather","Whale Lungs","Hot Air Balloon","Human Bagpipes"] },
+    { id:"ends", name:"Word endings", built:"finishing the ends of your words",
+      unit:"Clarity Checks where \"Finish the words\" made take 2 better", count:s => s.fixWins("Finish the words"),
+      titles:["Sausage Ender","Full Stop Ninja","Word Chef","Consonant Crusher","Last Letter Legend"] },
+    { id:"loud", name:"Speak up", built:"speaking up so the back of the room hears you",
+      unit:"Clarity Checks where \"Louder\" made take 2 better", count:s => s.fixWins("Louder"),
+      titles:["Seagull Squawker","Foghorn","Moose Caller","Volcano Voice","Thunder Gob"] },
+    { id:"beat", name:"Beats", built:"saying every beat (syllable) of a word",
+      unit:"sets of 5 Beat Tap words", count:s => s.beatSets,
+      titles:["Bongo Banana","Drum Wombat","Thunder Kiwi","Beat Goblin","Rhythm Robot"] }
   ],
-  /* Real-world challenges unlock with skill tiers (tier 1 = Bronze) */
+  /* Silly names for each day's lab notebook entry, used in order */
+  experiments: ["Operation Hippo Yawn","The Great Sloth Race","Project Sausage Ends","Mission Walrus Breath","Operation Bongo Banana",
+    "The Seagull Incident","Project Fly Catcher","The Slow Snail Heist","Operation Big Gob","The Kiwi Drum Job",
+    "Project Foghorn","Mission Puffer Fish","The Moose Call","Operation Full Stop","The Tortoise Files"],
+  /* Real-world challenges unlock as titles are earned (tier 1 = first title in that skill) */
   challenges: [
-    { id:"cafe", text:"Order food or a drink without being asked to repeat", skill:"clarity", tier:1 },
-    { id:"intro", text:"Introduce yourself to someone new, slowly and clearly", skill:"pace", tier:1 },
-    { id:"class", text:"Answer a question in class at Snail-to-Rocket pace", skill:"pace", tier:2 },
-    { id:"phone", text:"Make a short phone call (they can't see your face, so words must land)", skill:"clarity", tier:2 },
-    { id:"story", text:"Tell a family member a story from your day, with breaths at the full stops", skill:"pace", tier:2 },
-    { id:"talk", text:"Give a one-minute talk to your family or class", skill:"clarity", tier:3 }
+    { id:"cafe", text:"Order food or a drink without being asked to repeat", skill:"mouth", tier:1 },
+    { id:"intro", text:"Introduce yourself to someone new, slowly and clearly", skill:"slow", tier:1 },
+    { id:"class", text:"Answer a question in class at Snail-to-Rocket pace", skill:"slow", tier:2 },
+    { id:"phone", text:"Make a short phone call (they can't see your face, so words must land)", skill:"ends", tier:1 },
+    { id:"story", text:"Tell a family member a story from your day, with breaths at the full stops", skill:"breath", tier:1 },
+    { id:"talk", text:"Give a one-minute talk to your family or class", skill:"loud", tier:2 }
   ]
 };
-const TIERS = ["Bronze","Silver","Gold"];
+const ROMAN = ["","II","III","IV","V","VI","VII","VIII","IX","X"];
+const COLORS = ["#ff5d8f","#3d7bff","#2fcf7a","#ffd23f","#ff7a59","#b48cff"];
+const need = k => (k+1)*(k+2)/2; // things needed for title k (0-based)
+function titleName(sk, k){ // k = 0-based index of an earned title
+  const n = sk.titles.length; if (k < n) return sk.titles[k];
+  const extra = k - n + 2; return sk.titles[n-1] + " " + (ROMAN[extra-1] || extra);
+}
 
 /* ---------- storage ---------- */
 const KEY = "voicelab.v1";
@@ -449,7 +447,7 @@ for (const id in S.profiles) S.profiles[id] = Object.assign(newProfile(), S.prof
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
 const mine = () => S.log.filter(l => l.p === S.active);
 function logIt(type, data){
-  const before = levelOf(totalXp()), tiersBefore = tierSnapshot();
+  const before = levelOf(totalXp()), tiersBefore = tierSnapshot(); // tiers = titles earned per skill
   S.log.push({t:Date.now(), p:S.active, type, ...data});
   let bonus = 0;
   if (["clarity","pace","beat"].includes(type) && allThreeToday() && !todayLogs().some(l => l.type === "bonus")) {
@@ -462,7 +460,7 @@ function logIt(type, data){
   if (bonus) news.push(["All 3 experiments today", "+" + bonus]);
   if (after.level > before.level) news.push([`Level ${after.level} reached: ${after.rank}`, ""]);
   for (const sk of CONTENT.skills) if (tiersAfter[sk.id] > tiersBefore[sk.id])
-    news.push([`${sk.name}: ${TIERS[tiersAfter[sk.id]-1]} earned`, ""]);
+    news.push({win:`Nice one, you're now ${aOrAn(titleName(sk, tiersAfter[sk.id]-1))}!`, built:sk.built});
   return news;
 }
 
@@ -508,12 +506,13 @@ const todayLogs = () => mine().filter(l => dayKey(l.t) === dayKey(Date.now()));
 const doneToday = type => todayLogs().some(l => l.type === type);
 const allThreeToday = () => PRACTICE.every(doneToday);
 const totalXp = () => mine().reduce((a, l) => a + (l.xp || 0), 0);
+const levelStart = i => 25*i*(i+3); // XP where level i+1 starts: 0, 100, 250, 450, 700, ...
 function levelOf(xp){
-  const L = CONTENT.levels; let i = 0;
-  while (i + 1 < L.length && xp >= L[i+1]) i++;
-  const next = L[i+1] ?? null;
-  return {level: i+1, rank: CONTENT.ranks[Math.min(i, CONTENT.ranks.length-1)], from: L[i], next};
+  let i = 0; while (xp >= levelStart(i+1)) i++;
+  const R = CONTENT.ranks, n = R.length, rank = i < n ? R[i] : R[n-1] + " " + (ROMAN[i-n+1] || i-n+2);
+  return {level: i+1, rank, from: levelStart(i), next: levelStart(i+1)};
 }
+const aOrAn = w => (/^[aeiou]/i.test(w) ? "an " : "a ") + w;
 function streak(){
   const days = new Set(mine().filter(l => PRACTICE.includes(l.type)).map(l => dayKey(l.t)));
   let n = 0, gap = 0, d = new Date();
@@ -528,16 +527,13 @@ function stats(){
   const m = mine(), cl = m.filter(l => l.type === "clarity"), pc = m.filter(l => l.type === "pace");
   const daysWhere = (arr, f) => new Set(arr.filter(f).map(l => dayKey(l.t))).size;
   return {
-    clarity: cl,
-    improvedDays: daysWhere(cl, l => l.r2 > l.r1),
-    clearDays: daysWhere(cl, l => l.r2 >= 4),
+    fixWins: fix => cl.filter(l => l.fix === fix && l.r2 > l.r1).length,
     paceRuns: pct => pc.filter(l => l.inZone >= pct).length,
-    paceDays: pct => daysWhere(pc, l => l.inZone >= pct),
-    beatWords: m.filter(l => l.type === "beat").reduce((a, l) => a + 5, 0),
-    beatBest: P().beatBest || 0
+    breathRuns: n => pc.filter(l => l.pauses >= n).length,
+    beatSets: m.filter(l => l.type === "beat").length
   };
 }
-function tierOf(sk, st){ if (sk.soon) return 0; let n = 0; for (const t of sk.tiers) { if (t.test(st)) n++; else break; } return n; }
+function tierOf(sk, st){ const c = sk.count(st); let k = 0; while (c >= need(k)) k++; return k; }
 function tierSnapshot(){ const st = stats(), o = {}; for (const sk of CONTENT.skills) o[sk.id] = tierOf(sk, st); return o; }
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -552,10 +548,10 @@ function describe(l){
 const when = t => new Date(t).toLocaleDateString("en-NZ", {weekday:"short", day:"numeric", month:"short"});
 const tick = '<svg class="i" style="width:14px;height:14px;stroke-width:4"><use href="#i-tick"/></svg>';
 
-function fizzLine(){
+function labLine(){
   const m = mine(), name = P().name ? ", " + P().name : "";
   const n = PRACTICE.filter(doneToday).length;
-  if (!m.some(l => PRACTICE.includes(l.type))) return `<b>Kia ora${esc(name)}! I'm Fizz.</b> Pick any experiment below to start your lab notebook.`;
+  if (!m.some(l => PRACTICE.includes(l.type))) return `<b>Kia ora${esc(name)}!</b> Welcome to the lab. Pick any experiment below to start your lab notebook.`;
   if (n === 3) return `<b>Experiment complete.</b> That's all for today. Rest your voice and come back tomorrow.`;
   if (n > 0) return `<b>Nice work${esc(name)}.</b> ${n} down, ${3-n} to go for the +${CONTENT.xp.dailyBonus} bonus.`;
   const lastCl = m.filter(l => l.type === "clarity").pop();
@@ -575,11 +571,13 @@ function refresh(){
   $("lvName").textContent = `LEVEL ${lv.level} · ${lv.rank}`;
   $("lvXp").textContent = lv.next ? `${xp - lv.from} / ${lv.next - lv.from} XP` : `${xp} XP`;
   $("lvBar").style.width = (lv.next ? Math.round((xp - lv.from) * 100 / (lv.next - lv.from)) : 100) + "%";
-  $("fizzSays").innerHTML = fizzLine();
+  $("labSays").innerHTML = labLine();
   // notebook
   const pracDays = [...new Set(mine().filter(l => PRACTICE.includes(l.type)).map(l => dayKey(l.t)))];
   const today = dayKey(Date.now());
-  $("expNo").textContent = "EXPERIMENT #" + (pracDays.length + (pracDays.includes(today) ? 0 : 1));
+  const expN = pracDays.length + (pracDays.includes(today) ? 0 : 1), E = CONTENT.experiments;
+  $("expNo").textContent = "EXPERIMENT #" + expN;
+  $("expName").textContent = E[(expN - 1) % E.length];
   $("expDate").textContent = when(Date.now());
   const tl = todayLogs(), last = t => tl.filter(l => l.type === t).pop();
   const xpToday = t => tl.filter(l => l.type === t).reduce((a, l) => a + (l.xp || 0), 0);
@@ -594,24 +592,25 @@ function refresh(){
   }).join("");
   const gotBonus = tl.some(l => l.type === "bonus");
   $("bonusLine").innerHTML = gotBonus ? `All 3 done today: <b>+${CONTENT.xp.dailyBonus} bonus XP earned</b>` : `All 3 today = <b>+${CONTENT.xp.dailyBonus} bonus XP</b>`;
-  // skills
-  const st = stats(), live = CONTENT.skills.filter(s => !s.soon);
-  const tiers = tierSnapshot(), earned = live.reduce((a, s) => a + tiers[s.id], 0);
-  $("gradCount").textContent = `${earned} of ${live.length * 3}`;
-  const pips = k => [0,1,2].map(i => `<span class="pip ${i < k ? ["bronze","silver","gold"][i] : ""}"></span>`).join("");
-  $("skillMini").innerHTML = CONTENT.skills.map(s => `<div class="skill" style="${s.soon ? "opacity:.55" : ""}"><b>${s.name}</b><div class="pips">${pips(tiers[s.id])}</div><small>${s.soon ? "Soon" : (tiers[s.id] ? TIERS[tiers[s.id]-1] : "Not yet")}</small></div>`).join("");
-  const grad = live.every(s => tiers[s.id] === 3);
-  $("gradCard").className = "grad" + (grad ? " got" : "");
-  $("gradCard").innerHTML = `<svg class="i" style="width:44px;height:44px;flex:none;stroke-width:2"><use href="#i-cap"/></svg><div><b>${grad ? "Lab Graduate! You did it." : "Lab Graduate certificate"}</b><div style="font-size:14px">${grad ? "Gold in every skill. You've outgrown the lab, and that was the whole point." : "Reach Gold in every skill. Then you've outgrown the lab."}</div></div>`;
-  $("skillList").innerHTML = CONTENT.skills.map(s => {
-    const k = tiers[s.id], nxt = s.tiers[k];
-    return `<div class="sk"><b>${s.name}</b> <span class="note">· ${s.game}${s.soon ? " (coming soon)" : ""}</span>
-      <div class="tiers">${TIERS.map((t, i) => `<span class="${i < k ? t.toLowerCase() : ""}">${t}${i < k ? " ✓" : ""}</span>`).join("")}</div>
-      <div class="next">${s.soon ? "This game isn't built yet." : nxt ? `<b>${TIERS[k]}:</b> ${esc(nxt.need)}` : "<b>Gold earned.</b> Top of this skill."}</div></div>`;
+  // skills and titles
+  const st = stats(), tiers = tierSnapshot();
+  const earned = CONTENT.skills.reduce((a, sk) => a + tiers[sk.id], 0);
+  $("titleCount").textContent = earned + (earned === 1 ? " title" : " titles");
+  const badge = (sk, i) => tiers[sk.id] ? `<span class="badge" style="background:${COLORS[i % COLORS.length]}">${tiers[sk.id]}</span>` : `<span class="badge none">?</span>`;
+  const nextTxt = sk => { const k = tiers[sk.id], left = need(k) - sk.count(st); return `${left} more for ${titleName(sk, k)}`; };
+  $("titleMini").innerHTML = CONTENT.skills.map((sk, i) => `<li>${badge(sk, i)}<span class="t"><b>${tiers[sk.id] ? esc(titleName(sk, tiers[sk.id]-1)) : "No title yet"}</b><small>${esc(sk.name)} · ${esc(nextTxt(sk))}</small></span></li>`).join("");
+  $("skillList").innerHTML = CONTENT.skills.map((sk, i) => {
+    const k = tiers[sk.id], c = sk.count(st), from = k ? need(k-1) : 0, to = need(k);
+    const ladder = Array.from({length: Math.max(k + 1, sk.titles.length)}, (_, j) => `<span class="${j < k ? "got" : ""}">${esc(titleName(sk, j))}</span>`).join("");
+    return `<div class="sk"><div class="head">${badge(sk, i)}<span class="t"><b>${k ? esc(titleName(sk, k-1)) : "No title yet"}</b><small>${esc(sk.name)}</small></span></div>
+      <div class="built"><svg class="i"><use href="#i-tick"/></svg><span>Skill: ${esc(sk.built)}</span></div>
+      <div class="bar"><i style="width:${Math.round((c - from) * 100 / (to - from))}%"></i></div>
+      <div class="next"><b>Next: ${esc(titleName(sk, k))}.</b> ${to - c} to go: ${esc(sk.unit)}.</div>
+      <div class="ladder">${ladder}</div></div>`;
   }).join("");
   $("chalList").innerHTML = CONTENT.challenges.map(c => {
-    const sk = CONTENT.skills.find(s => s.id === c.skill);
-    if (tiers[c.skill] < c.tier) return `<div class="chal locked"><span class="lk"></span><span>Unlocks at ${TIERS[c.tier-1]} ${sk.name}</span></div>`;
+    const sk = CONTENT.skills.find(x => x.id === c.skill);
+    if (tiers[c.skill] < c.tier) return `<div class="chal locked"><span class="lk"></span><span>Unlocks when you become ${esc(aOrAn(titleName(sk, c.tier-1)))}</span></div>`;
     return `<label class="chal"><input type="checkbox" data-chal="${c.id}" ${P().challenges[c.id] ? "checked" : ""}><span>${esc(c.text)}</span></label>`;
   }).join("");
   // personal bests
@@ -630,7 +629,7 @@ function refresh(){
     [cl.length, "clarity checks"],
     [fmt(avg(cl.slice(0,7).map(l => l.r2 - l.r1))), "avg rating gain (last 7)"],
     [fmt(avg(pc.slice(0,7).map(l => l.inZone)), "%"), "time in green zone (last 7)"],
-    [`${earned}/${live.length*3}`, "skill tiers earned"],
+    [earned, "titles earned (each one is a skill)"],
     [Object.values(P().challenges).filter(Boolean).length, "real-world challenges done"]
   ].map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
   const z = P().zone; $("sZoneTxt").textContent = `Current zone: ${z.lo.toFixed(1)}–${z.hi.toFixed(1)} beats per second`;
@@ -639,7 +638,9 @@ document.addEventListener("change", e => {
   const c = e.target.closest("[data-chal]");
   if (c) { P().challenges[c.dataset.chal] = c.checked; save(); refresh(); }
 });
-const xpList = items => items.map(([a, b]) => `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join("");
+const xpList = items => items.map(it => it.win
+  ? `<li class="win"><b>${esc(it.win)}</b><span class="built"><svg class="i"><use href="#i-tick"/></svg><span>Skill built: ${esc(it.built)}</span></span></li>`
+  : `<li><span>${esc(it[0])}</span><b>${esc(it[1])}</b></li>`).join("");
 
 /* ---------- microphone ---------- */
 let ac = null, stream = null;
@@ -833,21 +834,22 @@ addEventListener("resize", () => { placeZone(); });
 /* ---------- Beat Tap ---------- */
 const B = {word:null, taps:0, score:0, run:0};
 function dots(){ $("bDots").innerHTML = "<i></i>".repeat(B.taps); }
-function bNext(){ B.word = pick(CONTENT.words); B.taps = 0; $("bWord").textContent = B.word[0]; dots(); $("bMsg").textContent = ""; }
+function bNext(){ $("bXp").innerHTML = ""; B.word = pick(CONTENT.words); B.taps = 0; $("bWord").textContent = B.word[0]; dots(); $("bMsg").textContent = ""; }
 $("bTap").addEventListener("pointerdown", e => { e.preventDefault(); B.taps++; dots(); });
 $("bClear").onclick = () => { B.taps = 0; dots(); $("bMsg").textContent = ""; };
 $("bSkip").onclick = () => { B.run = 0; $("bRun").textContent = 0; bNext(); };
 $("bCheck").onclick = () => {
   if (B.taps === B.word[1]) {
     B.score++; B.run++; $("bScore").textContent = B.score; $("bRun").textContent = B.run;
-    let extra = "";
+    let extra = "", wait = 1200;
     if (B.run > (P().beatBest || 0)) { P().beatBest = B.run; save(); $("bBest").textContent = B.run; }
     if (B.score % 5 === 0) {
       const news = logIt("beat", {score: B.score, xp: CONTENT.xp.beatPerFive});
-      extra = ` +${CONTENT.xp.beatPerFive} XP for 5 words.` + news.map(n => " " + n[0] + ".").join("");
+      extra = ` +${CONTENT.xp.beatPerFive} XP for 5 words.`;
+      $("bXp").innerHTML = xpList(news); wait = news.length ? 5000 : 2200;
     } else refresh();
     $("bMsg").textContent = `Yes! ${B.word[1]} beats.` + extra;
-    setTimeout(bNext, extra ? 2200 : 1200);
+    setTimeout(bNext, wait);
   }
   else { B.run = 0; $("bRun").textContent = 0;
     $("bMsg").textContent = B.taps < B.word[1] ? "Missed a beat. Say it slower and try again." : "One too many. Say it slower and try again."; }
