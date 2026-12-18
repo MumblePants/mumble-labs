@@ -44,9 +44,6 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stro
 .step.cur{background:var(--yellow)}
 .step small{display:block;color:var(--mute);font-size:13px;line-height:1.15}
 .step .tier{margin-left:auto;font-size:12px;font-weight:800;border:2px solid var(--ink);border-radius:10px;padding:2px 8px;white-space:nowrap}
-.speeds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.speeds button{padding:6px 4px;line-height:1.1;font-size:14px}
-.speeds b{display:block;font-family:"Lilita One",sans-serif;font-weight:400;font-size:22px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{flex:1;padding:6px 8px;font-size:14px}
 /* round */
@@ -75,14 +72,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stro
 .auto i{display:block;height:100%;width:0;background:var(--ink)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px;align-items:center}
 /* warm */
-.wtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
-.wtabs button{font-size:14px;padding:6px 4px;line-height:1.15}
-.beats{display:flex;justify-content:center;gap:12px;margin:14px 0}
-.beats i{width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);background:var(--cream)}
-.beats i.lit{background:var(--yellow)}.beats i.you{background:var(--green)}.beats i.gap{border-style:dashed;opacity:.5}
-.vowel{font-family:"Lilita One",sans-serif;font-size:72px;text-align:center;line-height:1;margin:10px 0}
-.vbar{height:14px;border:3px solid var(--ink);border-radius:99px;overflow:hidden}
-.vbar i{display:block;height:100%;background:var(--pink);width:0}
+button.nudge{animation:nudge 1.6s ease-in-out infinite}@keyframes nudge{50%{box-shadow:4px 4px 0 var(--yellow),0 0 0 6px #ffffff88}}
 label.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:2px solid var(--line)}
 input[type=checkbox]{width:26px;height:26px;accent-color:var(--ink)}
 select{font:inherit;border:3px solid var(--ink);border-radius:12px;padding:6px 10px;min-height:44px;background:#fff}
@@ -96,18 +86,13 @@ select{font:inherit;border:3px solid var(--ink);border-radius:12px;padding:6px 1
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
 </defs></svg>
-<div class="banner">MOCKUP of the Beat Tap redesign. Tapping works fully. Recording is optional (Parent area).</div>
+<div class="banner">MOCKUP of the Beat Tap redesign (round 2). Tapping works fully. Voice recording can be allowed in the Parent area.</div>
 <main>
 
 <!-- MAP -->
 <section id="map" class="on">
   <div class="title"><h2>BEAT TAP</h2><span class="chip" id="mapTitle"></span><button class="iconbtn" data-go="parent" aria-label="Parent area"><svg class="i"><use href="#i-gear"/></svg></button></div>
   <div class="fizzrow"><div class="bubble" id="mapSays"></div></div>
-  <div class="card">
-    <h3>SPEED</h3>
-    <div class="speeds" id="speeds"></div>
-    <p class="note" style="margin:8px 0 0">We train slower than everyday talk, then ease up. The next speed opens once a level is done at this one.</p>
-  </div>
   <div class="card">
     <h3>EXPERIMENTS</h3>
     <div class="track" id="steps"></div>
@@ -121,12 +106,20 @@ select{font:inherit;border:3px solid var(--ink);border-radius:12px;padding:6px 1
 
 <!-- WARM-UP -->
 <section id="warm">
-  <div class="title"><button class="iconbtn" data-go="map" aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><h2>WARM-UP</h2><span class="chip" id="warmLvl"></span></div>
+  <div class="title"><button class="iconbtn" data-go="map" aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><h2>WARM-UP</h2><span class="chip">No points</span></div>
+  <div class="card" id="voiceCard">
+    <h3>RECORD YOUR VOICE THIS TIME?</h3>
+    <p class="note" id="voiceNote" style="margin:0 0 10px"></p>
+    <div class="seg" id="voiceSeg"></div>
+  </div>
   <div class="fizzrow"><div class="bubble" id="warmSays"></div></div>
-  <div class="wtabs" id="wtabs"></div>
-  <div class="card" id="warmCard"></div>
+  <div class="card">
+    <div class="prompter short"><div class="inner" id="wInner"></div></div>
+    <div class="count" id="wCount"></div>
+    <button class="tap" id="wPad">TAP EACH WORD</button>
+  </div>
   <button class="big" id="startBtn" style="width:100%">START EXPERIMENT</button>
-  <p class="note" style="text-align:center">Warm-ups keep looping until you're ready.</p>
+  <p class="note" style="text-align:center">Warm up as long as you like. Press Start when you're ready.</p>
 </section>
 
 <!-- ROUND -->
@@ -173,10 +166,11 @@ select{font:inherit;border:3px solid var(--ink);border-radius:12px;padding:6px 1
   <div class="title"><button class="iconbtn" data-go="map" aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button><h2>PARENT AREA</h2></div>
   <div class="card">
     <h3>BEAT TAP SETTINGS</h3>
-    <label class="set"><span><b>Record voice during rounds</b><br><span class="note">Off by default. Recordings stay on this phone. They are never uploaded (not to Google or anyone else) and delete after one week.</span></span><input type="checkbox" id="pRec"></label>
+    <label class="set"><span><b>Allow voice recording</b><br><span class="note">Off by default. When on, your child chooses before each session. Recordings stay on this phone. They are never uploaded (not to Google or anyone else) and delete after one week.</span></span><input type="checkbox" id="pRec"></label>
     <label class="set"><span><b>Level up after</b><br><span class="note">Good sentences needed out of 6 (beta setting)</span></span><select id="pNeed"><option>4</option><option selected>5</option><option>6</option></select></label>
     <label class="set"><span><b>Soft guide tick</b><br><span class="note">A quiet click on each beat while the guide is on</span></span><input type="checkbox" id="pTick" checked></label>
     <label class="set" style="border:0"><span><b>Speed tolerance</b><br><span class="note">How close to the target speed counts as "on pace"</span></span><select id="pTol"><option value="0.12">Tight (±12%)</option><option value="0.18" selected>Normal (±18%)</option><option value="0.25">Relaxed (±25%)</option></select></label>
+    <label class="set"><span><b>Guide pace</b><br><span class="note">Starts gentle and eases up a little after each level, to a natural talking pace. The child never sees a number.</span></span><select id="pWpm"><option value="90">Gentler</option><option value="100" selected>Normal start</option><option value="115">Quicker start</option></select></label>
     <p class="note" id="pRecMsg"></p>
   </div>
 </section>
@@ -188,11 +182,6 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
 /* ---------- content (would live in a content file) ---------- */
-const SPEEDS = [
-  {wpm:100, name:"Inauguration", note:"JFK slowed right down"},
-  {wpm:120, name:"Churchill", note:"Big-speech pace"},
-  {wpm:140, name:"Clear talker", note:"Everyday, but clear"}
-];
 const STEPS = [
   {name:"3-word sentences", track:"Length", items:["Dogs love walks.","Pass the ball.","Grab your bag.","Wait for me.","Turn it up.","Feed the cat."]},
   {name:"4-word sentences", track:"Length", items:["My game just crashed.","The bus is late.","Can we get pizza?","I scored a goal.","Look at that wave.","Who ate my chips?"]},
@@ -208,7 +197,7 @@ const STEPS = [
 ];
 
 /* ---------- state ---------- */
-const S = {speed:0, step:0, guide:"full", need:5, tick:true, tol:0.18, rec:false,
+const S = {wpm:100, wpmMax:140, recAllowed:false, step:0, guide:"full", need:5, tick:true, tol:0.18, rec:false,
   done:{}, // step index -> true
   pts:0};
 let level = null; // {step, order, idx, results:[]}
@@ -217,8 +206,10 @@ function go(id){ document.querySelectorAll("section").forEach(s => s.classList.t
   if (id === "map") drawMap(); if (id === "warm") startWarm(); }
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 
-const TITLES = [{at:1, name:"Bongo Banana"},{at:4, name:"Drum Wombat"},{at:7, name:"Thunder Kiwi"}];
-const SKILL = "keeping a steady pace people can follow";
+const TITLES = [
+  {at:1, name:"Bongo Banana", skill:"talking to a steady beat", who:"Lin-Manuel Miranda, who wrote the musical Hamilton and raps its lines to the beat."},
+  {at:4, name:"Drum Wombat", skill:"a calm, clear pace over long sentences", who:"Sir David Attenborough, whose calm narration carries whole nature documentaries."},
+  {at:7, name:"Thunder Kiwi", skill:"pausing for effect", who:"Sir Ken Robinson, whose talk \"Do schools kill creativity?\" is one of the most-watched TED talks ever."}];
 function titleFor(n){ let t = null; TITLES.forEach(x => { if (n >= x.at) t = x; }); return t; }
 /* ---------- audio (soft tick only, never a reward sound) ---------- */
 let AC = null;
@@ -226,14 +217,10 @@ function ac(){ if (!AC) AC = new (window.AudioContext || window.webkitAudioConte
 function tickAt(sec){ if (!S.tick) return; const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 700; o.type = "sine";
   g.gain.setValueAtTime(0.0001, sec); g.gain.exponentialRampToValueAtTime(0.07, sec + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, sec + 0.06);
   o.connect(g).connect(c.destination); o.start(sec); o.stop(sec + 0.08); }
-const beatSec = () => 60 / SPEEDS[S.speed].wpm;
+const beatSec = () => 60 / S.wpm;
 
 /* ---------- map ---------- */
 function drawMap(){
-  const sp = $("speeds"); sp.textContent = "";
-  SPEEDS.forEach((s, i) => { const b = el("button"); b.setAttribute("aria-pressed", i === S.speed);
-    const big = el("b", null, s.wpm); b.append(big, el("span", null, s.name), el("small", "note", " wpm"));
-    b.onclick = () => { S.speed = i; drawMap(); }; sp.append(b); });
   const st = $("steps"); st.textContent = "";
   STEPS.forEach((s, i) => { const b = el("button", "step" + (S.done[i] ? " done" : "") + (i === S.step ? " cur" : ""));
     const n = el("span", "n", s.locked ? "" : i + 1); if (s.locked) n.innerHTML = '<svg class="i" style="width:18px;height:18px"><use href="#i-lock"/></svg>';
@@ -243,67 +230,45 @@ function drawMap(){
   const gs = $("guideSeg"); gs.textContent = "";
   [["full","Full guide"],["part","First 3 words"],["none","No guide"]].forEach(([k, l]) => { const b = el("button", null, l); b.setAttribute("aria-pressed", S.guide === k); b.onclick = () => { S.guide = k; drawMap(); }; gs.append(b); });
   const d = Object.keys(S.done).length; const tt = titleFor(d); $("mapTitle").textContent = tt ? tt.name : "No title yet";
-  $("mapSays").innerHTML = d ? `<b>Nice work in the lab.</b> ${d} experiment${d>1?"s":""} done. Pick the next one, or try a faster speed.` : `<b>Kia ora! Beat Tap trains your pace.</b> Words light up one at a time. Tap once for each word and read it out loud in time.`;
+  $("mapSays").innerHTML = d ? `<b>Nice work in the lab.</b> ${d} experiment${d>1?"s":""} done. Pick the next one.` : `<b>Kia ora! Beat Tap trains your pace.</b> Words light up one at a time. Tap once for each word and read it out loud in time. The flow speeds up a little as you improve.`;
 }
 
 /* ---------- warm-ups ---------- */
-let warmMode = "tap", warmTimers = [];
+let warmTimers = [], warmGoes = 0, warmVoice = null;
+const WARM = ["Ready, set.", "Here we go.", "Big clear words.", "Nice and steady now.", "One word at a time.", "I can hear every word."];
 function stopAll(){ warmTimers.forEach(t => { clearTimeout(t); clearInterval(t); cancelAnimationFrame(t); }); warmTimers = []; endRoundTimers(); stopPlayback(); }
 function startWarm(){
-  $("warmLvl").textContent = SPEEDS[S.speed].wpm + " wpm";
-  const tabs = $("wtabs"); tabs.textContent = "";
-  [["tap","Tap along"],["copy","Copy the beat"],["vowel","Big mouth"]].forEach(([k, l]) => { const b = el("button", null, l); b.setAttribute("aria-pressed", warmMode === k); b.onclick = () => { warmMode = k; stopAll(); startWarm(); }; tabs.append(b); });
-  const c = $("warmCard"); c.textContent = "";
-  if (warmMode === "tap") warmTap(c); else if (warmMode === "copy") warmCopy(c); else warmVowel(c);
+  warmGoes = 0; $("startBtn").classList.remove("nudge");
+  const vs = $("voiceSeg"); vs.textContent = "";
+  if (!S.recAllowed) { $("voiceNote").textContent = "Voice recording is switched off. A parent can allow it in the Parent area."; warmVoice = false; }
+  else { $("voiceNote").textContent = "Your recording stays on this phone and deletes itself after a week. Taps are scored either way.";
+    if (warmVoice === null || warmVoice === false && !vs.dataset.set) warmVoice = true;
+    [[true,"Yes, record me"],[false,"Taps only"]].forEach(([v, l]) => { const b = el("button", null, l); b.setAttribute("aria-pressed", warmVoice === v);
+      b.onclick = () => { warmVoice = v; vs.dataset.set = 1; [...vs.children].forEach(x => x.setAttribute("aria-pressed", x === b)); }; vs.append(b); }); }
+  $("warmSays").innerHTML = "<b>Practice lines, no points.</b> They start tiny and grow. Tap once per word and say it as it lights up.";
+  warmLine();
 }
-function warmTap(c){
-  $("warmSays").innerHTML = "<b>Just tap, no talking yet.</b> Tap when each circle lights up. Feel the speed in your finger.";
-  
-  const beats = el("div", "beats"); for (let i = 0; i < 4; i++) beats.append(el("i"));
-  const pad = el("button", "tap", "TAP"); const fb = el("p", "count", "");
-  c.append(beats, pad, fb);
-  const b = beatSec(); let k = 0; const taps = [];
-  const iv = setInterval(() => { [...beats.children].forEach((d, i) => d.classList.toggle("lit", i === k % 4)); if (AC) tickAt(ac().currentTime + 0.01); k++; }, b * 1000);
-  warmTimers.push(iv);
-  pad.onpointerdown = e => { e.preventDefault(); ac(); flash(pad); taps.push(performance.now() / 1000); if (taps.length > 6) taps.shift();
-    if (taps.length >= 5) { const d = diffs(taps); const m = mean(d), cv = sd(d) / m, w = 60 / m;
-      fb.textContent = (cv < 0.15 ? "Steady" : cv < 0.3 ? "Nearly steady" : "Bit bumpy") + " · " + (Math.abs(w - SPEEDS[S.speed].wpm) / SPEEDS[S.speed].wpm < S.tol ? "on speed" : w > SPEEDS[S.speed].wpm ? "a bit fast" : "a bit slow"); } };
+function warmLine(){
+  const text = WARM[Math.min(warmGoes, WARM.length - 1)], toks = tokens(text);
+  const {spans} = renderWords($("wInner"), toks);
+  const at = []; let b = 0; toks.forEach(t => { at.push(b); b += dur(t) + t.rest; });
+  const c = ac(), beat = beatSec(), start = c.currentTime + 0.9;
+  $("wCount").textContent = "Ready…";
+  toks.forEach((_, i) => tickAt(start + at[i] * beat));
+  const t0 = performance.now() / 1000 + 0.9; let n = 0;
+  $("wPad").onpointerdown = e => { e.preventDefault(); flash($("wPad")); if (spans[n]) spans[n++].classList.add("tapped"); };
+  const loop = () => { const pos = (performance.now() / 1000 - t0) / beat; if (pos >= 0) $("wCount").textContent = "";
+    spans.forEach((s, i) => s.classList.toggle("lit", pos >= at[i] - 0.05 && pos < at[i] + dur(toks[i])));
+    if (pos < b + 1.5) warmTimers.push(requestAnimationFrame(loop)); else { warmGoes++;
+      if (warmGoes >= 3) { $("startBtn").classList.add("nudge"); $("warmSays").innerHTML = warmGoes === 3 ? "<b>You've got the feel of it.</b> Press Start when you're ready, or keep warming up." : "<b>Still warming up?</b> That's fine. Start is there whenever you want it."; }
+      warmTimers.push(setTimeout(warmLine, 900)); } };
+  warmTimers.push(requestAnimationFrame(loop));
 }
-function warmCopy(c){
-  
-  const beats = el("div", "beats"); const fb = el("p", "count", ""); const pad = el("button", "tap", "YOUR TURN"); c.append(beats, fb, pad);
-  const PATS = [[1,1,1,1],[1,1,0,1,1],[1,0,1,1,1],[1,1,1,0,1],[1,1,0,1,0,1]];
-  let pat, taps = [], listening = false;
-  const round = () => {
-    pat = PATS[Math.floor(Math.random() * PATS.length)]; taps = []; listening = false; pad.disabled = true;
-    beats.textContent = ""; pat.forEach(p => beats.append(el("i", p ? "" : "gap")));
-    $("warmSays").innerHTML = "<b>Watch and listen.</b> The lab taps a rhythm. Gaps are rests. Then copy it.";
-    fb.textContent = "Listen…"; const b = beatSec();
-    pat.forEach((p, i) => warmTimers.push(setTimeout(() => { [...beats.children].forEach((d, j) => d.classList.toggle("lit", j === i && p)); if (p && AC) tickAt(ac().currentTime + 0.01); }, (i + 0.5) * b * 1000)));
-    warmTimers.push(setTimeout(() => { [...beats.children].forEach(d => d.classList.remove("lit")); fb.textContent = "Your turn"; listening = true; pad.disabled = false; }, (pat.length + 1) * b * 1000));
-  };
-  pad.onpointerdown = e => { e.preventDefault(); if (!listening) return; ac(); flash(pad); taps.push(performance.now() / 1000);
-    const hits = pat.filter(Boolean).length; const lit = [...beats.children].filter(d => !d.classList.contains("gap"));
-    if (lit[taps.length - 1]) lit[taps.length - 1].classList.add("you");
-    if (taps.length === hits) { listening = false;
-      // compare spacing in beat units
-      const want = []; let last = pat.indexOf(1); for (let i = last + 1; i < pat.length; i++) if (pat[i]) { want.push(i - last); last = i; }
-      const got = diffs(taps).map(d => d / beatSec()); const err = mean(got.map((g, i) => Math.abs(g - want[i]) / want[i]));
-      fb.textContent = err < 0.25 ? "Match. Rests and all." : "Close. Watch the rests on the next one.";
-      warmTimers.push(setTimeout(round, 1800)); } };
-  ac(); round();
-}
-function warmVowel(c){
-  
-  $("warmSays").innerHTML = "<b>Open wide like a puppet.</b> Say each sound big and long while the bar fills. Feel your jaw drop.";
-  const V = ["AH","OH","AW","EE","OO","MA","PA","BA"]; const v = el("div", "vowel"); const bar = el("div", "vbar"); const fill = el("i"); bar.append(fill); c.append(v, bar);
-  let i = 0, t0 = 0; const DUR = 2200;
-  const step = t => { if (!t0) t0 = t; const p = (t - t0) / DUR; if (p >= 1) { i++; t0 = t; } v.textContent = V[i % V.length]; fill.style.width = Math.min(100, (p % 1) * 100) + "%"; warmTimers.push(requestAnimationFrame(step)); };
-  warmTimers.push(requestAnimationFrame(step));
-}
-$("startBtn").onclick = () => { ac(); startLevel(S.step); };
+$("startBtn").onclick = () => { ac(); S.rec = !!(S.recAllowed && warmVoice); startLevel(S.step); };
 function flash(b){ b.classList.add("hit"); setTimeout(() => b.classList.remove("hit"), 110); }
 
+function syl(w){ const m = w.toLowerCase().replace(/[^a-z]/g, "").replace(/e$/, "").match(/[aeiouy]+/g); return Math.max(1, m ? m.length : 1); }
+const dur = t => 1 + 0.18 * (Math.min(t.syl, 4) - 1); // longer words get a little more time
 /* ---------- tokenise ---------- */
 function tokens(text){
   return text.split(/\s+/).filter(Boolean).map(raw => {
@@ -312,7 +277,7 @@ function tokens(text){
     else if (/[.?!]["”]?$/.test(w)) rest = 2; else if (/[,;:]$/.test(w)) rest = 1;
     if (/\*/.test(w)) { emph = true; w = w.replace(/\*/g, ""); }
     if (rest === 3) w += "…";
-    return {w, rest, emph, q: /\?$/.test(w)};
+    return {w, rest, emph, q: /\?$/.test(w), syl: syl(w)};
   });
 }
 
@@ -346,8 +311,8 @@ function startRound(){
   if (toks.some(t => t.rest === 3)) lg.append(el("span", null, "… = dramatic pause"));
   if (toks.some(t => t.q)) lg.append(el("span", null, "? = let your voice rise"));
   // expected schedule in beats
-  const at = []; let b = 0; toks.forEach(t => { at.push(b); b += 1 + t.rest; });
-  R = {toks, spans, rests, at, taps:[], t0:null, guide:S.guide, beat:beatSec(), done:false, rec:null, chunks:[], loud:[], audioUrl:null, text};
+  const at = []; let b = 0; toks.forEach(t => { at.push(b); b += dur(t) + t.rest; });
+  R = {toks, spans, rests, at, taps:[], t0:null, guide:S.guide, beat:beatSec(), wpm:S.wpm, done:false, rec:null, chunks:[], loud:[], audioUrl:null, text};
   $("after").classList.add("hide"); $("tapPad").classList.remove("hide"); $("tapPad").disabled = false; drawProg();
   
   if (S.rec) startRec();
@@ -355,7 +320,7 @@ function startRound(){
     $("count").textContent = "Tap the first word when you're ready. You set the pace.";
     $("rSays").innerHTML = "<b>No guide this time.</b> Keep the same steady beat you've been practising.";
   } else {
-    $("rSays").innerHTML = level.idx === 0 ? "<b>Words light up at " + SPEEDS[S.speed].name + " speed.</b> Tap once per word and say it out loud. Rest on the dots." : "<b>Next one.</b> Tap, read and rest on the dots.";
+    $("rSays").innerHTML = level.idx === 0 ? "<b>Go with the flow.</b> Tap once per word as it lights up, say it out loud, and rest on the dots." : "<b>Next one.</b> Tap, read and rest on the dots.";
     countIn();
   }
 }
@@ -368,8 +333,8 @@ function countIn(){
   for (let i = 0; i < guideN; i++) tickAt(t0Audio + R.at[i] * b);
   const loop = () => { if (R.done) return; const t = performance.now() / 1000 - R.t0; if (t >= 0) $("count").textContent = "";
     const pos = t / b; let cur = -1; for (let i = 0; i < guideN; i++) if (pos >= R.at[i] - 0.05) cur = i;
-    R.spans.forEach((s, i) => s.classList.toggle("lit", i === cur && pos < R.at[i] + 1));
-    R.rests.forEach((r, i) => r.forEach((d, k) => d.classList.toggle("lit", i < guideN && pos >= R.at[i] + 1 + k && pos < R.at[i] + 2 + k)));
+    R.spans.forEach((s, i) => s.classList.toggle("lit", i === cur && pos < R.at[i] + dur(R.toks[i])));
+    R.rests.forEach((r, i) => r.forEach((d, k) => d.classList.toggle("lit", i < guideN && pos >= R.at[i] + dur(R.toks[i]) + k && pos < R.at[i] + dur(R.toks[i]) + 1 + k)));
     follow(cur >= 0 ? cur : 0);
     const endB = R.at[R.toks.length - 1] + 3;
     if (R.guide !== "none" && pos > endB && !R.done) return finish();
@@ -394,14 +359,14 @@ function finish(){
   if (R.done) return; R.done = true; $("tapPad").disabled = true; R.spans.forEach(s => s.classList.remove("lit")); R.rests.flat().forEach(d => d.classList.remove("lit"));
   R.spans.forEach((s, i) => { if (!s.classList.contains("tapped")) s.classList.add("missed"); });
   if (R.rec) stopRec();
-  const n = R.toks.length, t = R.taps.slice(0, n + 3), target = SPEEDS[S.speed].wpm;
+  const n = R.toks.length, t = R.taps.slice(0, n + 3), target = R.wpm;
   const countOK = t.length === n;
   const m = Math.min(t.length, n); const units = [], plain = [];
-  for (let i = 0; i < m - 1; i++) { const d = t[i + 1] - t[i]; const u = 1 + R.toks[i].rest; units.push({d, u, rest:R.toks[i].rest}); if (!R.toks[i].rest) plain.push(d); }
+  for (let i = 0; i < m - 1; i++) { const d = t[i + 1] - t[i]; const w = dur(R.toks[i]); const u = w + R.toks[i].rest; units.push({d, u, w, rest:R.toks[i].rest}); if (!R.toks[i].rest) plain.push(d / w); }
   const base = plain.length ? median(plain) : (units.length ? median(units.map(x => x.d / x.u)) : R.beat);
   const wpm = 60 / base; const speedRel = (wpm - target) / target; const speedOK = units.length > 0 && Math.abs(speedRel) <= S.tol;
   const cv = plain.length >= 2 ? sd(plain) / mean(plain) : 0; const steadyOK = plain.length >= 2 ? cv < 0.22 : units.length > 0;
-  const restU = units.filter(x => x.rest); const restsOK = restU.every(x => x.d / base >= 1 + x.rest * 0.5);
+  const restU = units.filter(x => x.rest); const restsOK = restU.every(x => x.d / base >= x.w + x.rest * 0.5);
   let emphOK = null;
   if (R.toks.some(x => x.emph) && R.loud.length) { const pk = R.toks.map((_, i) => t[i] != null ? peak(t[i], t[i] + base * 0.9) : 0);
     const em = pk.filter((_, i) => R.toks[i].emph), ot = pk.filter((_, i) => !R.toks[i].emph && pk[i] > 0); emphOK = ot.length && em.length ? Math.max(...em) > 1.15 * median(ot) : null; }
@@ -413,7 +378,7 @@ function finish(){
   const add = (ok, label, sub) => { const li = el("li", ok ? "ok" : "", (ok ? "✓ " : "· ") + label); li.append(el("span", null, sub)); C.append(li); };
   add(countOK, "One tap per word", countOK ? `${n} words, ${n} taps` : `${n} words, ${t.length} taps`);
   add(steadyOK, "Steady", plain.length >= 2 ? (cv < 0.12 ? "Very even" : cv < 0.22 ? "Even" : "A bit bumpy") : "—");
-  add(speedOK, "On speed", units.length ? `${Math.round(wpm)} wpm (aim ${target})` : "—");
+  add(speedOK, "Easy pace", units.length ? (speedOK ? "Right in the flow" : speedRel > 0 ? "Running ahead" : "Dragging a bit") : "—");
   add(restsOK, "Rests", restU.length ? (restsOK ? "You paused on the dots" : "Hold the dots a bit longer") : "No rests here");
   if (emphOK !== null) add(emphOK, "Strong word", emphOK ? "Clearly louder" : "Push the underlined word");
   let tip;
@@ -455,11 +420,11 @@ function endLevel(){
   go("done");
   $("dTitle").textContent = passed ? "LEVEL COMPLETE" : "NEARLY THERE";
   const before = titleFor(Object.keys(S.done).length);
-  if (passed) S.done[level.step] = true;
+  if (passed) { S.done[level.step] = true; S.wpm = Math.min(S.wpmMax, S.wpm + 5); }
   const after = titleFor(Object.keys(S.done).length), tc = $("dTitleCard"); tc.textContent = "";
   tc.classList.toggle("hide", !after || after === before);
   if (after && after !== before) { tc.append(el("div", "note", "New lab title"), el("div", "h", after.name)); tc.lastChild.style.fontSize = "34px";
-    const sk = el("div"); sk.style.cssText = "font-weight:700;margin-top:6px"; sk.textContent = "✓ Skill built: " + SKILL; tc.append(sk);
+    const sk = el("div"); sk.style.cssText = "font-weight:700;margin-top:6px"; sk.textContent = "✓ Skill built: " + after.skill; tc.append(sk, el("div", "note", "Who's great at this: " + after.who));
     const nxt = TITLES.find(x => x.at > Object.keys(S.done).length); tc.append(el("div", "note", nxt ? "Next title: " + nxt.name : "Top title for now. Keep levelling up at faster speeds.")); }
   const cand = level.results.filter(Boolean).sort((a, b) => (b.good - a.good) || (a.cv - b.cv));
   const best = cand[0];
@@ -470,7 +435,7 @@ function endLevel(){
   const nextStep = Math.min(level.step + 1, STEPS.length - 2);
   const nx = $("dNext"); nx.textContent = "";
   const msg = el("div"); msg.append(el("b", null, passed ? "Unlocked: " + STEPS[nextStep].name : "Same experiment, new order"));
-  msg.append(el("div", null, passed ? (S.speed < 2 && level.step === STEPS.length - 2 ? "Next, try it all at " + SPEEDS[S.speed + 1].name + " speed." : "Progress is saved in your lab notebook.") : "Same speed. You've got this."));
+  msg.append(el("div", null, passed ? "The words will flow a touch quicker now, the way real talk does." : "Same flow as before. You've got this."));
   nx.append(msg);
   $("dGo").textContent = passed ? "NEXT LEVEL" : "TRY AGAIN";
   $("dGo").onclick = () => { S.step = passed ? nextStep : level.step; go("warm"); };
@@ -486,14 +451,15 @@ async function startRec(){
     const c = ac(), src = c.createMediaStreamSource(stream), an = c.createAnalyser(); an.fftSize = 1024; src.connect(an); const buf = new Float32Array(an.fftSize);
     const loop = () => { if (!R || R.done || R !== myR) return; an.getFloatTimeDomainData(buf); let s = 0; for (const v of buf) s += v * v; if (R.t0 !== null) R.loud.push([performance.now() / 1000 - R.t0, Math.sqrt(s / buf.length)]); rTimers.push(requestAnimationFrame(loop)); };
     loop();
-  } catch (e) { S.rec = false; $("pRec").checked = false; $("rSays").innerHTML = "<b>Microphone isn't available here,</b> so this round scores taps only."; }
+  } catch (e) { S.rec = false; $("rSays").innerHTML = "<b>Microphone isn't available here,</b> so this round scores taps only."; }
 }
 function stopRec(){ const mr = R.rec; if (!mr) return; R.rec = null; R.recOffset = R.t0 !== null ? R.t0 - R.recStart : 0; const r = level && level.results.find(x => x && x.text === R.text); if (r) r.recOffset = R.recOffset; if (mr.state !== "inactive") mr.stop(); }
 function peak(a, b){ let p = 0; for (const [t, v] of R.loud) if (t >= a && t <= b && v > p) p = v; return p; }
 
 /* ---------- parent ---------- */
-$("pRec").onchange = e => { S.rec = e.target.checked; $("pRecMsg").textContent = S.rec ? "Voice recording is on. The first round will ask for microphone permission." : ""; };
+$("pRec").onchange = e => { S.recAllowed = e.target.checked; $("pRecMsg").textContent = S.recAllowed ? "Voice recording is allowed. Your child chooses before each warm-up, and the phone asks for microphone permission once." : ""; };
 $("pNeed").onchange = e => S.need = +e.target.value;
+$("pWpm").onchange = e => S.wpm = +e.target.value;
 $("pTick").onchange = e => S.tick = e.target.checked;
 $("pTol").onchange = e => S.tol = +e.target.value;
 
