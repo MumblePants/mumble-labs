@@ -4,201 +4,330 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mumble Labs</title>
-<meta name="theme-color" content="#14122b">
-<style>@font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin.woff2) format("woff2")}</style>
+<meta name="theme-color" content="#ffd23f">
+<style>
+@font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin.woff2) format("woff2")}
+@font-face{font-family:"Lilita One";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lilita-one-latin.woff2) format("woff2")}
+</style>
 <style>
 :root{
-  --bg:#14122b;--panel:#1f1c40;--panel2:#2a2655;--ink:#f4f2ff;--mute:#a9a3d6;
-  --accent:#ffcf3f;--go:#3ee0a1;--warn:#ff7a59;--line:#3a3570;
-  color-scheme:dark;
+  --ink:#1b1530;--mute:#5b5476;--paper:#fff;--cream:#fffdf4;
+  --yellow:#ffd23f;--pink:#ff5d8f;--blue:#3d7bff;--green:#2fcf7a;--dkgreen:#1f8f55;--orange:#ff7a59;
+  --line:#e9e2c6;--bg:var(--yellow);
+  color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh}
-button{font:inherit;color:inherit;border:0;cursor:pointer;border-radius:14px;min-height:44px;padding:10px 18px;background:var(--panel2)}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-button.big{background:var(--accent);color:#1a1530;font-weight:800;font-size:18px;padding:14px 24px}
-button.big.rec{background:var(--warn);color:#fff}
+body{background-color:var(--bg);background-image:radial-gradient(#1b15301f 1.5px,transparent 1.5px);background-size:18px 18px;color:var(--ink);font:16px/1.45 Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh}
+body.t-clarity{--bg:var(--pink)}
+body.t-pace{--bg:var(--blue);background-image:linear-gradient(#ffffff22 1px,transparent 1px),linear-gradient(90deg,#ffffff22 1px,transparent 1px);background-size:24px 24px}
+body.t-beat{--bg:var(--green)}
+.h{font-family:"Lilita One","Arial Black",Impact,sans-serif;font-weight:400;letter-spacing:.5px}
+button{font:inherit;color:inherit;cursor:pointer;border:3px solid var(--ink);border-radius:14px;min-height:44px;padding:8px 16px;background:var(--paper);font-weight:600}
+button:active:not(:disabled){transform:translate(2px,2px)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button.big{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;letter-spacing:.5px;background:var(--ink);color:#fff;font-size:20px;padding:12px 22px;border-radius:18px;box-shadow:4px 4px 0 var(--yellow)}
+button.big.rec{background:#c92a62}
 button:disabled{opacity:.45;cursor:default}
-select,input{font:inherit;font-size:16px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;max-width:760px;margin:0 auto}
-header h1{font-size:22px;margin:0;font-weight:800}
-header h1 span{color:var(--accent)}
-.streak{background:var(--panel);padding:6px 12px;border-radius:999px;font-weight:600;font-size:14px}
-nav{display:flex;gap:6px;overflow-x:auto;padding:0 18px 10px;max-width:760px;margin:0 auto}
-nav button{flex:none;background:transparent;border:1px solid var(--line);font-size:15px}
-nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
-main{max-width:760px;margin:0 auto;padding:6px 18px 60px}
+select,input{font:inherit;font-size:16px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:6px 10px;min-height:44px}
+input[type=checkbox]{width:26px;height:26px;min-height:0;accent-color:var(--ink)}
+.hide{display:none!important}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 6px;max-width:640px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font-size:25px;line-height:1;margin:0}
+.hdr-r{display:flex;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--paper);border:3px solid var(--ink);border-radius:999px;padding:3px 11px 3px 8px;box-shadow:3px 3px 0 var(--ink);font-weight:800;font-size:15px;white-space:nowrap}
+.iconbtn{width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 var(--ink)}
+
+main{max-width:640px;margin:0 auto;padding:6px 16px 120px}
 section{display:none}
 section.on{display:block}
-h2{font-size:30px;line-height:1.1;margin:10px 0 6px;font-weight:800}
-.sub{color:var(--mute);margin:0 0 18px}
-.card{background:var(--panel);border-radius:20px;padding:18px;margin:0 0 14px}
-.prompt{font-size:22px;font-weight:600;line-height:1.35}
+.title{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.title h2{flex:1;margin:0;font-size:clamp(20px,6vw,28px);line-height:1.05}
+.sub{margin:-4px 0 14px;font-weight:600}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:14px;margin:0 0 16px}
+.card h3{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;letter-spacing:.5px;font-size:19px;margin:0 0 8px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.tile{text-align:left;padding:18px;border-radius:20px;background:var(--panel);min-height:120px;display:flex;flex-direction:column;gap:6px}
-.tile b{font-size:20px}
-.tile small{color:var(--mute);font-size:14px}
-.level{height:10px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:12px 0}
-.level i{display:block;height:100%;width:0;background:var(--go);transition:width .05s}
-.rate{display:flex;gap:8px;flex-wrap:wrap}
-.rate button{min-width:52px;font-weight:800;font-size:18px}
-.rate button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--accent);color:#1a1530}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.scale{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:6px}
-.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-audio{width:100%;margin-top:8px}
-.msg{font-size:18px;font-weight:600;color:var(--accent);min-height:1.5em}
-.hide{display:none!important}
-/* pace meter */
-.meter{position:relative;height:84px;margin:18px 0 4px}
-.track{position:absolute;left:44px;right:44px;top:34px;height:16px;border-radius:99px;background:linear-gradient(90deg,#5a8cff,var(--go) 40%,var(--go) 60%,var(--warn))}
-.zone{position:absolute;top:24px;height:36px;border:3px solid #fff;border-radius:12px;opacity:.85}
-.needle{position:absolute;top:10px;width:6px;height:64px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 12px #fff8;transition:left .25s ease-out}
-.end{position:absolute;top:22px;font-size:34px;line-height:1}
-.end.l{left:0}.end.r{right:0}
-.bigword{font-size:44px;font-weight:800;text-align:center;margin:6px 0}
-.read{font-size:21px;line-height:1.6}
-.read mark{background:none;color:var(--accent);font-weight:800}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
-.stat{background:var(--panel2);border-radius:14px;padding:12px}
-.stat b{display:block;font-size:28px}
-.stat span{color:var(--mute);font-size:14px}
-.tap{width:100%;height:160px;font-size:26px;font-weight:800;border-radius:24px;background:var(--panel2);border:3px dashed var(--line);touch-action:manipulation;user-select:none}
-.tap:active{background:var(--accent);color:#1a1530}
-.dots{font-size:34px;text-align:center;letter-spacing:6px;min-height:46px;color:var(--accent)}
-label.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .note{color:var(--mute);font-size:14px}
+.msg{font-size:17px;font-weight:800;min-height:1.4em;margin:10px 0 0}
+
+/* level */
+.level{background:var(--ink);color:#fff;border-radius:18px;padding:10px 14px;box-shadow:4px 4px 0 var(--pink);margin:0 0 16px}
+.level .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.level .top span{font-size:13px;color:#d8d2f5;white-space:nowrap}
+.bar{height:14px;background:#3a3266;border-radius:99px;margin-top:6px;overflow:hidden;border:2px solid #fff}
+.bar i{display:block;height:100%;background:var(--green);transition:width .4s}
+
+/* speech bubbles: the lab talks */
+.bubble{position:relative;flex:1;background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:10px 14px;box-shadow:3px 3px 0 var(--ink);font-size:15px;line-height:1.35}
+.bubble::before,.bubble::after{content:"";position:absolute;left:28px;bottom:-17px;border:9px solid transparent;border-top:15px solid var(--ink);border-bottom:0}
+.bubble::after{left:31px;bottom:-10px;border:6px solid transparent;border-top:11px solid var(--paper);border-bottom:0}
+.bubble.lab{margin:0 0 26px;font-size:16px}
+.bubble.lab .who{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--mute);margin-bottom:2px}
+.bubble.up{margin-bottom:12px}
+.bubble.up::before{left:auto;right:44px;top:auto;bottom:-17px;border:9px solid transparent;border-top:15px solid var(--ink);border-bottom:0}
+.bubble.up::after{left:auto;right:47px;top:auto;bottom:-10px;border:6px solid transparent;border-top:11px solid var(--paper);border-bottom:0}
+.say{font-size:21px;font-weight:800;line-height:1.3;padding:16px 18px;border-radius:26px;box-shadow:5px 5px 0 var(--ink)}
+
+/* notebook */
+.notebook{background-color:var(--cream);background-image:linear-gradient(#cfe0ff 1px,transparent 1px);background-size:100% 40px;background-position:0 39px;border-radius:6px 20px 20px 6px;padding:10px 14px 10px 28px;position:relative}
+.notebook::before{content:"";position:absolute;left:13px;top:0;bottom:0;border-left:2px solid #ff9db8}
+.notebook .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.notebook .hd h3{margin:0}
+.task{display:flex;align-items:center;gap:10px;min-height:40px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:0;box-shadow:none;font-weight:600}
+.task .box{width:22px;height:22px;flex:none;border:3px solid var(--ink);border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--paper)}
+.task.done .box{background:var(--green)}
+.task .what{flex:1}
+.task .what small{display:block;color:var(--mute);font-size:13px;font-weight:600;line-height:1.1}
+.task b{white-space:nowrap}
+.bonus{margin-top:6px;background:#fff4c7;border:2px solid var(--ink);border-radius:12px;padding:6px 10px;font-size:14px;font-weight:600}
+
+/* skills */
+.titles{list-style:none;margin:0;padding:0}
+.titles li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:2px dashed var(--line)}
+.titles li:last-child{border-bottom:0}
+.badge{width:40px;height:40px;flex:none;border-radius:50%;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:"Lilita One","Arial Black",sans-serif;font-size:17px;color:var(--ink)}
+.badge.none{background:var(--paper);border-style:dashed}
+.titles .t{flex:1;line-height:1.2}
+.titles .t b{display:block}
+.titles .t small{font-size:13px;color:var(--mute);font-weight:600}
+.built{display:flex;align-items:flex-start;gap:6px;font-size:14px;font-weight:600;margin-top:4px}
+.built svg{flex:none;width:18px;height:18px;stroke:var(--dkgreen);stroke-width:3.5;margin-top:1px}
+.sk{padding:12px 0;border-bottom:2px solid var(--line)}
+.sk:last-child{border-bottom:0}
+.sk .head{display:flex;align-items:center;gap:10px}
+.sk .head .t{flex:1;line-height:1.2}
+.sk .head .t small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.sk .next{font-size:13px;margin-top:6px}
+.sk .bar{background:#eee6c8;border-color:var(--ink);height:12px}
+.sk .bar i{background:var(--blue)}
+.ladder{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.ladder span{border:2px solid var(--ink);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;background:var(--paper)}
+.ladder span.got{background:var(--yellow)}
+.chal{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:15px}
+.chal input{flex:none}
+.chal.locked{color:var(--mute)}
+.chal.locked .lk{width:26px;height:26px;flex:none;border:2.5px dashed var(--ink);border-radius:6px}
+
+/* clarity */
+.rate{display:flex;justify-content:space-between;gap:6px}
+.rate button{width:52px;height:52px;padding:0;font-weight:800;font-size:20px}
+.rate button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--yellow);box-shadow:3px 3px 0 var(--ink);font-weight:800}
+.scale{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;font-weight:600;margin-top:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border-radius:999px;border-width:2.5px;padding:6px 14px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+audio{width:100%;margin-top:6px}
+.meterbar{height:12px;background:#eee6c8;border-radius:99px;overflow:hidden;margin:10px 0;border:2px solid var(--ink)}
+.meterbar i{display:block;height:100%;width:0;background:var(--green);transition:width .05s}
+li.win{display:block!important;background:#fff4c7;border:2px solid var(--ink)!important;border-radius:14px;padding:8px 10px!important;margin:6px 0}
+li.win b{display:block;font-size:17px}
+
+/* pace meter */
+.meter{position:relative;height:76px;margin:6px 0 0}
+.endi{position:absolute;top:16px;width:40px;height:40px;border-radius:12px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.endi.l{left:0;background:#e8f0ff}.endi.r{right:0;background:#ffe6ec}
+.track{position:absolute;left:50px;right:50px;top:27px;height:18px;border-radius:99px;border:3px solid var(--ink);background:linear-gradient(90deg,#8fb3ff,var(--green) 40%,var(--green) 62%,var(--orange))}
+.zone{position:absolute;top:16px;height:40px;border:4px solid var(--ink);border-radius:12px;background:#ffffff55}
+.needle{position:absolute;top:4px;width:10px;height:64px;margin-left:-5px;background:var(--ink);border:2px solid #fff;border-radius:6px;transition:left .25s ease-out}
+.status{text-align:center;font-size:30px;line-height:1.1;margin:4px 0 0;color:var(--ink)}
+.status.good{color:var(--dkgreen)}
+.livechips{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.livechips span{background:#e8f0ff;border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-weight:800;font-size:14px}
+.read{font-size:20px;line-height:1.6}
+.read mark{background:var(--yellow);color:var(--ink);border-radius:6px;padding:0 3px;font-weight:800}
+.gobtn{display:flex;justify-content:center;margin:4px 0 16px}
+.round{width:104px;height:104px;border-radius:50%;border:4px solid var(--ink);background:var(--ink);color:#fff;box-shadow:0 0 0 10px #ffffff66;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;font-size:18px;letter-spacing:.5px;padding:0}
+.round.rec{background:#c92a62}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.stat{background:#f4f1e3;border:2px solid var(--ink);border-radius:14px;padding:10px}
+.stat b{display:block;font-size:26px;font-family:"Lilita One","Arial Black",sans-serif;font-weight:400}
+.stat span{font-size:13px;font-weight:600}
+.xplist{margin:10px 0 0;padding:0;list-style:none}
+.xplist li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:2px dashed var(--line)}
+.xplist li:last-child{border-bottom:0}
+
+/* beat */
+.bigword{font-size:44px;text-align:center;margin:4px 0;line-height:1.1;overflow-wrap:anywhere}
+.dots{display:flex;justify-content:center;gap:10px;min-height:40px;margin:6px 0 12px;flex-wrap:wrap}
+.dots i{width:34px;height:34px;border-radius:50%;background:var(--blue);border:3px solid var(--ink)}
+.tap{width:100%;height:170px;font-size:28px;border-radius:26px;background:var(--cream);border:4px dashed var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none;font-family:"Lilita One","Arial Black",sans-serif;font-weight:400}
+.tap:active{background:var(--yellow)}
+.inrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800}
+
+/* parent */
+label.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:2px solid var(--line)}
 .history{list-style:none;padding:0;margin:0}
-.history li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.history li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:2px solid var(--line);font-size:15px}
+
+/* bottom nav */
+nav#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:calc(100% - 24px);max-width:616px;background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:4px 4px 0 var(--ink);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px 4px;z-index:5}
+nav#nav button{border:0;box-shadow:none;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px;font-weight:600;padding:5px 0;border-radius:14px;min-height:52px}
+nav#nav button[aria-current=true]{background:var(--yellow);font-weight:800}
+nav#nav button:active{transform:none}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}button:active:not(:disabled){transform:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3v6L4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2L15 9V3M8 3h8"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 1 8-8"/><path d="M12 12l5-4"/></symbol>
+    <symbol id="i-drum" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M6 4l4 5M18 4l-4 5"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+    <symbol id="i-snail" viewBox="0 0 24 24"><path d="M3 18h15a3 3 0 0 0 0-6"/><circle cx="11" cy="12" r="5"/><path d="M11 12a2 2 0 1 1 2-2M18 12V7M20 12V8"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c2-6 7-11 14-11 0 7-5 12-11 14z"/><path d="M9 15l-4 4M7 12l-3 1M12 17l-1 3"/></symbol>
+  </defs>
+</svg>
+
 <header>
-  <h1>Mumble <span>Labs</span></h1>
-  <div class="streak" id="streak">0 day streak</div>
+  <h1 class="logo h"><svg width="26" height="30" viewBox="0 0 120 140" aria-hidden="true"><path d="M45 8 L45 50 L18 104 Q10 132 36 132 L84 132 Q110 132 102 104 L75 50 L75 8 Z" fill="#fff" stroke="#1b1530" stroke-width="9" stroke-linejoin="round"/><path d="M24 92 Q60 82 96 92 L102 104 Q110 132 84 132 L36 132 Q10 132 18 104 Z" fill="#2fcf7a"/></svg>MUMBLE LABS</h1>
+  <div class="hdr-r">
+    <span class="chip" id="streak"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff7a1a" stroke="#1b1530" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg><span id="streakN">0 days</span></span>
+    <button class="iconbtn" data-go="parent" aria-label="Parent area"><svg class="i"><use href="#i-lock"/></svg></button>
+  </div>
 </header>
-<nav id="nav">
-  <button data-go="home" aria-current="true">Home</button>
-  <button data-go="clarity">Clarity Check</button>
-  <button data-go="pace">Snail to Rocket</button>
-  <button data-go="beat">Beat Tap</button>
-  <button data-go="parent">Parent</button>
-</nav>
+
 <main>
 
 <section id="home" class="on">
-  <h2>Be heard the first time.</h2>
-  <p class="sub">Five minutes a day. Pick one.</p>
-  <div class="tiles">
-    <button class="tile" data-go="clarity"><b>Clarity Check</b><small>Record, listen back, rate it, fix one thing, beat your first take.</small></button>
-    <button class="tile" data-go="pace"><b>Snail to Rocket</b><small>Read out loud and keep the needle in the green zone.</small></button>
-    <button class="tile" data-go="beat"><b>Beat Tap</b><small>Tap one beat for every syllable as you say the word.</small></button>
+  <div class="level" id="levelCard">
+    <div class="top"><b class="h" style="font-size:19px" id="lvName">LEVEL 1 · Lab Intern</b><span id="lvXp">0 / 100 XP</span></div>
+    <div class="bar"><i id="lvBar" style="width:0"></i></div>
   </div>
-  <div class="card" style="margin-top:14px">
-    <b>Recent wins</b>
-    <ul class="history" id="recent"></ul>
+  <div class="bubble lab"><div class="who"><svg class="i" style="width:16px;height:16px"><use href="#i-chat"/></svg>THE LAB SAYS</div><div id="labSays" aria-live="polite"></div></div>
+  <div class="card notebook">
+    <div class="hd"><h3 id="expNo">EXPERIMENT #1</h3><span class="note" id="expDate"></span></div>
+    <div style="font-weight:800;margin:-2px 0 2px" id="expName"></div>
+    <div id="tasks"></div>
+    <div class="bonus" id="bonusLine">All 3 today = <b>+30 bonus XP</b></div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h3>YOUR TITLES</h3><span class="note" style="font-weight:800;color:var(--ink)" id="titleCount"></span></div>
+    <ul class="titles" id="titleMini"></ul>
+    <button data-go="skills" style="margin-top:10px">All skills and titles</button>
   </div>
 </section>
 
 <section id="clarity">
-  <h2>Clarity Check</h2>
-  <p class="sub">Say it, hear it, rate it. Then fix one thing and try again.</p>
-  <div class="card">
-    <div class="note">Say this out loud:</div>
-    <div class="prompt" id="cPrompt"></div>
-    <div class="row" style="margin-top:10px"><button id="cNew">Different line</button></div>
-  </div>
+  <div class="title"><button class="iconbtn" data-go="home" aria-label="Back to the lab"><svg class="i"><use href="#i-back"/></svg></button><h2 class="h">CLARITY CHECK</h2><span class="chip" id="cBest">Best –</span></div>
+  <div class="bubble up say" id="cPrompt"></div>
+  <div class="row" style="justify-content:flex-end;margin:0 0 14px"><button id="cNew">Different line</button></div>
   <div class="card" id="cStep1">
-    <b id="cTakeLabel">Take 1</b>
-    <div class="level"><i id="cLevel"></i></div>
-    <div class="row"><button class="big" id="cRec">Record</button><span class="note" id="cTimer"></span></div>
+    <h3 id="cTakeLabel">TAKE 1</h3>
+    <div class="meterbar"><i id="cLevel"></i></div>
+    <div class="row"><button class="big" id="cRec">Record</button><span class="note" id="cTimer" style="font-weight:800"></span></div>
   </div>
   <div class="card hide" id="cRate1">
-    <b>Listen back. How clear was that?</b>
+    <h3>TAKE 1: HOW CLEAR?</h3>
     <audio id="cAud1" controls></audio>
     <div class="rate" id="cR1" style="margin-top:12px"></div>
-    <div class="scale"><span>1 Mumble zone</span><span>5 Crystal clear</span></div>
-    <p style="margin:16px 0 8px"><b>What will you fix on the next take?</b></p>
+    <div class="scale"><span>Mumble zone</span><span>Crystal clear</span></div>
+    <h3 style="margin-top:16px">PICK ONE FIX FOR TAKE 2</h3>
     <div class="chips" id="cFix"></div>
-    <div class="row" style="margin-top:14px"><button class="big" id="cGo2" disabled>Record take 2</button></div>
+    <div class="bubble lab hide" id="cTipRow" style="margin-top:14px"><div class="who"><svg class="i" style="width:16px;height:16px"><use href="#i-chat"/></svg>LAB TIP</div><div id="cTip"></div></div>
+    <div class="row" style="margin-top:6px"><button class="big" id="cGo2" disabled>Record take 2</button></div>
   </div>
   <div class="card hide" id="cRate2">
-    <b>Before and after</b>
+    <h3>BEFORE AND AFTER</h3>
     <div class="compare">
       <div><span class="note">Take 1</span><audio id="cA1" controls></audio></div>
       <div><span class="note">Take 2</span><audio id="cA2" controls></audio></div>
     </div>
-    <p style="margin:16px 0 8px"><b>How clear was take 2?</b></p>
+    <h3 style="margin-top:16px">TAKE 2: HOW CLEAR?</h3>
     <div class="rate" id="cR2"></div>
-    <div class="scale"><span>1 Mumble zone</span><span>5 Crystal clear</span></div>
+    <div class="scale"><span>Mumble zone</span><span>Crystal clear</span></div>
     <div class="row" style="margin-top:14px">
       <button id="cStar">Keep take 2</button>
       <button class="big" id="cDone" disabled>Done</button>
     </div>
-    <p class="msg" id="cMsg"></p>
+  </div>
+  <div class="card hide" id="cResult">
+    <div class="bubble lab" style="margin-bottom:20px"><div id="cMsg"></div></div>
+    <ul class="xplist" id="cXp"></ul>
+    <div class="row" style="margin-top:12px"><button class="big" id="cAgain">Another line</button><button data-go="home">Back to the lab</button></div>
   </div>
 </section>
 
 <section id="pace">
-  <h2>Snail to Rocket</h2>
-  <p class="sub">Read this out loud. Keep the needle in the white box, and take a real breath at every full stop.</p>
+  <div class="title"><button class="iconbtn" data-go="home" aria-label="Back to the lab"><svg class="i"><use href="#i-back"/></svg></button><h2 class="h">SNAIL TO ROCKET</h2><span class="chip" id="pBest">Best –</span></div>
   <div class="card">
     <div class="meter" aria-hidden="true">
-      <span class="end l">🐌</span><span class="end r">🚀</span>
+      <span class="endi l"><svg class="i" style="stroke-width:2"><use href="#i-snail"/></svg></span>
+      <span class="endi r"><svg class="i" style="stroke-width:2"><use href="#i-rocket"/></svg></span>
       <div class="track"></div>
       <div class="zone" id="pZone"></div>
-      <div class="needle" id="pNeedle" style="left:44px"></div>
+      <div class="needle" id="pNeedle" style="left:50px"></div>
     </div>
-    <div class="bigword" id="pWord" aria-live="polite">Ready</div>
-    <div class="row" style="justify-content:center"><button class="big" id="pGo">Start</button><button id="pNew">Different passage</button></div>
+    <div class="status h" id="pWord" aria-live="polite">READY</div>
+    <div class="livechips"><span id="pLiveZone">0% in zone</span><span id="pLivePause">0 breaths</span></div>
   </div>
-  <div class="card"><div class="read" id="pText"></div></div>
+  <div class="card"><div class="read" id="pText"></div><div class="note" style="margin-top:6px">Yellow marks = take a real breath</div></div>
+  <div class="gobtn"><button class="round" id="pGo"><svg class="i" style="width:30px;height:30px"><use href="#i-mic"/></svg><span>START</span></button></div>
+  <div class="row" style="justify-content:center;margin:0 0 16px"><button id="pNew">Different passage</button></div>
   <div class="card hide" id="pResult">
-    <b>Your run</b>
+    <div class="bubble lab" style="margin-bottom:24px"><div id="pMsg"></div></div>
     <div class="stats" id="pStats"></div>
-    <p class="msg" id="pMsg"></p>
+    <ul class="xplist" id="pXp"></ul>
   </div>
 </section>
 
 <section id="beat">
-  <h2>Beat Tap</h2>
-  <p class="sub">Say the word slowly and tap once for each beat (syllable). Slow speech has clear beats.</p>
+  <div class="title"><button class="iconbtn" data-go="home" aria-label="Back to the lab"><svg class="i"><use href="#i-back"/></svg></button><h2 class="h">BEAT TAP</h2><span class="chip">Score <span id="bScore">0</span></span></div>
   <div class="card">
-    <div class="bigword" id="bWord"></div>
+    <div class="inrow"><span>In a row: <span id="bRun">0</span></span><span class="note" style="font-weight:800">Best: <span id="bBest">0</span></span></div>
+    <p class="note" style="text-align:center;margin:0">Say it slowly. One tap per beat.</p>
+    <div class="bigword h" id="bWord"></div>
     <div class="dots" id="bDots"></div>
-    <button class="tap" id="bTap">Tap each beat</button>
+    <button class="tap" id="bTap">TAP EACH BEAT</button>
     <div class="row" style="margin-top:12px;justify-content:center">
       <button id="bClear">Clear</button><button class="big" id="bCheck">Check</button><button id="bSkip">Next word</button>
     </div>
     <p class="msg" id="bMsg" style="text-align:center"></p>
+    <ul class="xplist" id="bXp"></ul>
   </div>
-  <p class="note">Score this session: <b id="bScore">0</b></p>
+</section>
+
+<section id="skills">
+  <div class="title"><button class="iconbtn" data-go="home" aria-label="Back to the lab"><svg class="i"><use href="#i-back"/></svg></button><h2 class="h">SKILLS AND TITLES</h2></div>
+  <p class="sub">Every title stands for a real speaking skill. Keep practising to climb each ladder.</p>
+  <div class="card" id="skillList"></div>
+  <div class="card">
+    <h3>REAL-WORLD CHALLENGES</h3>
+    <p class="note" style="margin:0 0 4px">Try these out in the world. Tick them off yourself when you've done one.</p>
+    <div id="chalList"></div>
+  </div>
 </section>
 
 <section id="parent">
-  <h2>Parent area</h2>
+  <div class="title"><button class="iconbtn" data-go="home" aria-label="Back to the lab"><svg class="i"><use href="#i-back"/></svg></button><h2 class="h">PARENT AREA</h2></div>
   <p class="sub">Settings and progress. (A PIN lock comes in a later version.)</p>
   <div class="card">
     <label class="set">Child's nickname <input id="sName" maxlength="20" autocomplete="off"></label>
     <label class="set">Keep recordings for
       <select id="sKeep"><option value="7">1 week</option><option value="30">1 month</option><option value="0">Until deleted</option></select></label>
     <label class="set">Camera features (mirror game, coming soon) <input type="checkbox" id="sCam"></label>
-    <div class="set" style="display:block">
+    <div class="set" style="display:block;border-bottom:0">
       <b>Set the green zone</b>
       <p class="note">Ask your child to read the passage on the Snail to Rocket screen at a calm, comfortable speed. Tap Calibrate, they read for about 20 seconds, and the green zone is set around that pace.</p>
       <div class="row"><button id="sCal">Calibrate</button><span class="note" id="sZoneTxt"></span></div>
     </div>
   </div>
   <div class="card">
-    <b>Progress</b>
+    <h3>PROGRESS</h3>
     <div class="stats" id="sStats"></div>
     <ul class="history" id="sHist" style="margin-top:12px"></ul>
   </div>
   <div class="card">
-    <b>Tips for home</b>
+    <h3>TIPS FOR HOME</h3>
     <ul>
       <li>Speak a little slower and more open yourself. Kids copy the room.</li>
       <li>Agree on one discreet cue together, like a hand signal, and use it sparingly.</li>
@@ -206,6 +335,7 @@ label.set{display:flex;justify-content:space-between;align-items:center;gap:12px
       <li>Never cue in front of friends. Keep it for practice and home.</li>
     </ul>
     <p class="note">This is a practice tool, not therapy. If clarity isn't improving, or you have other concerns, a speech-language therapist can assess properly.</p>
+    <p class="note">The app has no sounds, no random prizes and no flashing effects on purpose. Every reward is earned and shown in advance.</p>
   </div>
   <div class="card">
     <div class="row"><button id="sExport">Download progress backup</button><button id="sWipe">Delete everything</button></div>
@@ -213,6 +343,14 @@ label.set{display:flex;justify-content:space-between;align-items:center;gap:12px
   </div>
 </section>
 </main>
+
+<nav id="nav" aria-label="Main">
+  <button data-go="home" aria-current="true"><svg class="i"><use href="#i-flask"/></svg>Lab</button>
+  <button data-go="clarity"><svg class="i"><use href="#i-mic"/></svg>Clarity</button>
+  <button data-go="pace"><svg class="i"><use href="#i-gauge"/></svg>Pace</button>
+  <button data-go="beat"><svg class="i"><use href="#i-drum"/></svg>Beat</button>
+  <button data-go="skills"><svg class="i"><use href="#i-cap"/></svg>Skills</button>
+</nav>
 
 <script>
 {
@@ -242,17 +380,89 @@ const CONTENT = {
     ["electricity",5],["imagination",5],["Wellington",3],["rugby",2],["microphone",3],
     ["presentation",4],["controller",3],["understand",3],["photography",4],["temperature",4]
   ],
-  fixes: ["Slower","Bigger mouth","Louder","Finish the words"]
+  fixes: ["Slower","Bigger mouth","Louder","Finish the words"],
+  fixTips: {
+    "Slower": "Leave a tiny gap between each word. It will feel slow to you. It sounds normal to everyone else.",
+    "Bigger mouth": "Drop your jaw on the long sounds. Big mouth, clear words. Yes, you'll look a bit like a hippo.",
+    "Louder": "Breathe in first, then aim your voice at the back wall.",
+    "Finish the words": "Make the last sound of every word land, like the t in \"got\"."
+  },
+  /* Levels never run out: level n starts at 25*n*(n+3) XP. Ranks repeat with II, III... after the last. */
+  ranks: ["Lab Intern","Junior Tester","Sound Scientist","Mumble Buster","Clarity Engineer","Voice Inventor","Head of Research","Lab Legend"],
+  /* XP rules: fixed and shown up front, never random */
+  xp: { clarity: 20, clarityImproved: 10, paceBase: 10, pacePerTenPct: 2, paceBreaths: 5, beatPerFive: 25, dailyBonus: 30 },
+  /* Skills. Each one counts something from the practice log (count gets the stats object).
+     Title k (from 0) needs (k+1)(k+2)/2 of them: 1, 3, 6, 10, 15, ... so the ladder never ends.
+     Titles are silly on purpose; "built" says the real skill behind them. */
+  skills: [
+    { id:"mouth", name:"Big mouth", built:"talking clearly with your mouth wide open",
+      unit:"Clarity Checks where \"Bigger mouth\" made take 2 better", count:s => s.fixWins("Bigger mouth"),
+      titles:["Fly Catcher","Fly Poo Eater","Hippo Yawner","Whale Gulper","Black Hole Mouth"] },
+    { id:"slow", name:"Slow down", built:"talking at a pace people can follow",
+      unit:"Snail to Rocket readings with 60% or more in the zone, or \"Slower\" wins", count:s => s.paceRuns(60) + s.fixWins("Slower"),
+      titles:["Snail Whisperer","Sloth Boss","Tortoise Overlord","Glacier Commander","Continental Drift"] },
+    { id:"breath", name:"Breathe", built:"taking a real breath at full stops",
+      unit:"readings with 5 or more real breaths", count:s => s.breathRuns(5),
+      titles:["Puffer Fish","Walrus Breather","Whale Lungs","Hot Air Balloon","Human Bagpipes"] },
+    { id:"ends", name:"Word endings", built:"finishing the ends of your words",
+      unit:"Clarity Checks where \"Finish the words\" made take 2 better", count:s => s.fixWins("Finish the words"),
+      titles:["Sausage Ender","Full Stop Ninja","Word Chef","Consonant Crusher","Last Letter Legend"] },
+    { id:"loud", name:"Speak up", built:"speaking up so the back of the room hears you",
+      unit:"Clarity Checks where \"Louder\" made take 2 better", count:s => s.fixWins("Louder"),
+      titles:["Seagull Squawker","Foghorn","Moose Caller","Volcano Voice","Thunder Gob"] },
+    { id:"beat", name:"Beats", built:"saying every beat (syllable) of a word",
+      unit:"sets of 5 Beat Tap words", count:s => s.beatSets,
+      titles:["Bongo Banana","Drum Wombat","Thunder Kiwi","Beat Goblin","Rhythm Robot"] }
+  ],
+  /* Silly names for each day's lab notebook entry, used in order */
+  experiments: ["Operation Hippo Yawn","The Great Sloth Race","Project Sausage Ends","Mission Walrus Breath","Operation Bongo Banana",
+    "The Seagull Incident","Project Fly Catcher","The Slow Snail Heist","Operation Big Gob","The Kiwi Drum Job",
+    "Project Foghorn","Mission Puffer Fish","The Moose Call","Operation Full Stop","The Tortoise Files"],
+  /* Real-world challenges unlock as titles are earned (tier 1 = first title in that skill) */
+  challenges: [
+    { id:"cafe", text:"Order food or a drink without being asked to repeat", skill:"mouth", tier:1 },
+    { id:"intro", text:"Introduce yourself to someone new, slowly and clearly", skill:"slow", tier:1 },
+    { id:"class", text:"Answer a question in class at Snail-to-Rocket pace", skill:"slow", tier:2 },
+    { id:"phone", text:"Make a short phone call (they can't see your face, so words must land)", skill:"ends", tier:1 },
+    { id:"story", text:"Tell a family member a story from your day, with breaths at the full stops", skill:"breath", tier:1 },
+    { id:"talk", text:"Give a one-minute talk to your family or class", skill:"loud", tier:2 }
+  ]
 };
+const ROMAN = ["","II","III","IV","V","VI","VII","VIII","IX","X"];
+const COLORS = ["#ff5d8f","#3d7bff","#2fcf7a","#ffd23f","#ff7a59","#b48cff"];
+const need = k => (k+1)*(k+2)/2; // things needed for title k (0-based)
+function titleName(sk, k){ // k = 0-based index of an earned title
+  const n = sk.titles.length; if (k < n) return sk.titles[k];
+  const extra = k - n + 2; return sk.titles[n-1] + " " + (ROMAN[extra-1] || extra);
+}
 
 /* ---------- storage ---------- */
 const KEY = "voicelab.v1";
-const blank = () => ({active:"p1", profiles:{p1:{name:"", keepDays:7, cameraOn:false, zone:{lo:2.8, hi:4.2}}}, log:[]});
+const blank = () => ({active:"p1", profiles:{p1:newProfile()}, log:[]});
+function newProfile(){ return {name:"", keepDays:7, cameraOn:false, zone:{lo:2.8, hi:4.2}, beatBest:0, challenges:{}}; }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch(e) { S = blank(); }
 const P = () => S.profiles[S.active];
+for (const id in S.profiles) S.profiles[id] = Object.assign(newProfile(), S.profiles[id]); // older saves gain new fields
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
-const logIt = (type, data) => { S.log.push({t:Date.now(), p:S.active, type, ...data}); save(); refresh(); };
+const mine = () => S.log.filter(l => l.p === S.active);
+function logIt(type, data){
+  const before = levelOf(totalXp()), tiersBefore = tierSnapshot(); // tiers = titles earned per skill
+  S.log.push({t:Date.now(), p:S.active, type, ...data});
+  let bonus = 0;
+  if (["clarity","pace","beat"].includes(type) && allThreeToday() && !todayLogs().some(l => l.type === "bonus")) {
+    bonus = CONTENT.xp.dailyBonus;
+    S.log.push({t:Date.now(), p:S.active, type:"bonus", xp:bonus});
+  }
+  save(); refresh();
+  const after = levelOf(totalXp()), tiersAfter = tierSnapshot();
+  const news = [];
+  if (bonus) news.push(["All 3 experiments today", "+" + bonus]);
+  if (after.level > before.level) news.push([`Level ${after.level} reached: ${after.rank}`, ""]);
+  for (const sk of CONTENT.skills) if (tiersAfter[sk.id] > tiersBefore[sk.id])
+    news.push({win:`Nice one, you're now ${aOrAn(titleName(sk, tiersAfter[sk.id]-1))}!`, built:sk.built});
+  return news;
+}
 
 let dbp = null;
 function db(){
@@ -277,18 +487,34 @@ async function clipsPrune(){
 
 /* ---------- navigation ---------- */
 const $ = id => document.getElementById(id);
+const THEME = {clarity:"t-clarity", pace:"t-pace", beat:"t-beat"};
 function go(name){
   document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === name));
   document.querySelectorAll("#nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === name));
+  document.body.className = THEME[name] || "";
+  const meta = document.querySelector('meta[name=theme-color]');
+  meta.content = getComputedStyle(document.body).getPropertyValue("--bg").trim() || "#ffd23f";
   if (name !== "pace") paceStop(false); else placeZone();
   window.scrollTo(0,0);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
 
-/* ---------- streak and history ---------- */
+/* ---------- XP, levels, streak, skills ---------- */
 const dayKey = t => { const d = new Date(t); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
+const PRACTICE = ["clarity","pace","beat"];
+const todayLogs = () => mine().filter(l => dayKey(l.t) === dayKey(Date.now()));
+const doneToday = type => todayLogs().some(l => l.type === type);
+const allThreeToday = () => PRACTICE.every(doneToday);
+const totalXp = () => mine().reduce((a, l) => a + (l.xp || 0), 0);
+const levelStart = i => 25*i*(i+3); // XP where level i+1 starts: 0, 100, 250, 450, 700, ...
+function levelOf(xp){
+  let i = 0; while (xp >= levelStart(i+1)) i++;
+  const R = CONTENT.ranks, n = R.length, rank = i < n ? R[i] : R[n-1] + " " + (ROMAN[i-n+1] || i-n+2);
+  return {level: i+1, rank, from: levelStart(i), next: levelStart(i+1)};
+}
+const aOrAn = w => (/^[aeiou]/i.test(w) ? "an " : "a ") + w;
 function streak(){
-  const days = new Set(S.log.filter(l => l.p === S.active).map(l => dayKey(l.t)));
+  const days = new Set(mine().filter(l => PRACTICE.includes(l.type)).map(l => dayKey(l.t)));
   let n = 0, gap = 0, d = new Date();
   for (let i = 0; i < 400; i++) {
     if (days.has(dayKey(d))) { n++; gap = 0; }
@@ -297,33 +523,124 @@ function streak(){
   }
   return n;
 }
+function stats(){
+  const m = mine(), cl = m.filter(l => l.type === "clarity"), pc = m.filter(l => l.type === "pace");
+  const daysWhere = (arr, f) => new Set(arr.filter(f).map(l => dayKey(l.t))).size;
+  return {
+    fixWins: fix => cl.filter(l => l.fix === fix && l.r2 > l.r1).length,
+    paceRuns: pct => pc.filter(l => l.inZone >= pct).length,
+    breathRuns: n => pc.filter(l => l.pauses >= n).length,
+    beatSets: m.filter(l => l.type === "beat").length
+  };
+}
+function tierOf(sk, st){ const c = sk.count(st); let k = 0; while (c >= need(k)) k++; return k; }
+function tierSnapshot(){ const st = stats(), o = {}; for (const sk of CONTENT.skills) o[sk.id] = tierOf(sk, st); return o; }
+
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function describe(l){
   if (l.type === "clarity") return `Clarity Check: ${l.r1} → ${l.r2}` + (l.fix ? ` (${l.fix.toLowerCase()})` : "");
   if (l.type === "pace") return `Snail to Rocket: ${l.inZone}% in the zone, ${l.pauses} pauses`;
   if (l.type === "beat") return `Beat Tap: ${l.score} words`;
+  if (l.type === "bonus") return `All 3 experiments in one day`;
   if (l.type === "calibrate") return `Green zone set (${l.lo.toFixed(1)}–${l.hi.toFixed(1)} beats/sec)`;
   return l.type;
 }
 const when = t => new Date(t).toLocaleDateString("en-NZ", {weekday:"short", day:"numeric", month:"short"});
+const tick = '<svg class="i" style="width:14px;height:14px;stroke-width:4"><use href="#i-tick"/></svg>';
+
+function labLine(){
+  const m = mine(), name = P().name ? ", " + P().name : "";
+  const n = PRACTICE.filter(doneToday).length;
+  if (!m.some(l => PRACTICE.includes(l.type))) return `<b>Kia ora${esc(name)}!</b> Welcome to the lab. Pick any experiment below to start your lab notebook.`;
+  if (n === 3) return `<b>Experiment complete.</b> That's all for today. Rest your voice and come back tomorrow.`;
+  if (n > 0) return `<b>Nice work${esc(name)}.</b> ${n} down, ${3-n} to go for the +${CONTENT.xp.dailyBonus} bonus.`;
+  const lastCl = m.filter(l => l.type === "clarity").pop();
+  if (lastCl && lastCl.fix && lastCl.r2 > lastCl.r1) return `<b>Last time "${esc(lastCl.fix.toLowerCase())}" worked</b> (${lastCl.r1} → ${lastCl.r2}). Can you do it again today?`;
+  const lastPc = m.filter(l => l.type === "pace").pop();
+  if (lastPc) return `<b>Your best reading so far: ${bestPace()}% in the zone.</b> Three quick experiments today. Start with any.`;
+  return `<b>Kia ora${esc(name)}!</b> Three quick experiments today. Start with any.`;
+}
+const bestPace = () => Math.max(0, ...mine().filter(l => l.type === "pace").map(l => l.inZone));
+const bestClarity = () => Math.max(0, ...mine().filter(l => l.type === "clarity").map(l => l.r2));
+
 function refresh(){
   const n = streak();
-  $("streak").textContent = n + (n === 1 ? " day streak" : " day streak");
-  const mine = S.log.filter(l => l.p === S.active).slice().reverse();
-  const li = l => `<li><span>${esc(describe(l))}</span><span class="note">${when(l.t)}</span></li>`;
-  $("recent").innerHTML = mine.slice(0,5).map(li).join("") || `<li><span class="note">Nothing yet. Pick a game above.</span></li>`;
-  $("sHist").innerHTML = mine.slice(0,20).map(li).join("");
-  const cl = mine.filter(l => l.type === "clarity"), pc = mine.filter(l => l.type === "pace");
+  $("streakN").textContent = n + (n === 1 ? " day" : " days");
+  // level
+  const xp = totalXp(), lv = levelOf(xp);
+  $("lvName").textContent = `LEVEL ${lv.level} · ${lv.rank}`;
+  $("lvXp").textContent = lv.next ? `${xp - lv.from} / ${lv.next - lv.from} XP` : `${xp} XP`;
+  $("lvBar").style.width = (lv.next ? Math.round((xp - lv.from) * 100 / (lv.next - lv.from)) : 100) + "%";
+  $("labSays").innerHTML = labLine();
+  // notebook
+  const pracDays = [...new Set(mine().filter(l => PRACTICE.includes(l.type)).map(l => dayKey(l.t)))];
+  const today = dayKey(Date.now());
+  const expN = pracDays.length + (pracDays.includes(today) ? 0 : 1), E = CONTENT.experiments;
+  $("expNo").textContent = "EXPERIMENT #" + expN;
+  $("expName").textContent = E[(expN - 1) % E.length];
+  $("expDate").textContent = when(Date.now());
+  const tl = todayLogs(), last = t => tl.filter(l => l.type === t).pop();
+  const xpToday = t => tl.filter(l => l.type === t).reduce((a, l) => a + (l.xp || 0), 0);
+  const rows = [
+    ["clarity", "Clarity Check", last("clarity") ? `Take 2 went ${last("clarity").r1} → ${last("clarity").r2}` : (bestClarity() ? `Best take 2: ${bestClarity()}/5` : "Record, rate, fix one thing"), "+20–30"],
+    ["pace", "Snail to Rocket", last("pace") ? `${last("pace").inZone}% in the zone` : (bestPace() ? `Best: ${bestPace()}% in the zone` : "Read in the green zone"), "+10–35"],
+    ["beat", "Beat Tap", last("beat") ? `${tl.filter(l => l.type === "beat").length * 5} words right` : (P().beatBest ? `Best: ${P().beatBest} in a row` : "Get 5 words right"), "+25"]
+  ];
+  $("tasks").innerHTML = rows.map(([id, name, sub, xpTxt]) => {
+    const done = doneToday(id);
+    return `<button class="task${done ? " done" : ""}" data-go="${id}"><span class="box">${done ? tick : ""}</span><span class="what">${name}<small>${esc(sub)}</small></span><b>${done ? "+" + xpToday(id) : xpTxt}</b></button>`;
+  }).join("");
+  const gotBonus = tl.some(l => l.type === "bonus");
+  $("bonusLine").innerHTML = gotBonus ? `All 3 done today: <b>+${CONTENT.xp.dailyBonus} bonus XP earned</b>` : `All 3 today = <b>+${CONTENT.xp.dailyBonus} bonus XP</b>`;
+  // skills and titles
+  const st = stats(), tiers = tierSnapshot();
+  const earned = CONTENT.skills.reduce((a, sk) => a + tiers[sk.id], 0);
+  $("titleCount").textContent = earned + (earned === 1 ? " title" : " titles");
+  const badge = (sk, i) => tiers[sk.id] ? `<span class="badge" style="background:${COLORS[i % COLORS.length]}">${tiers[sk.id]}</span>` : `<span class="badge none">?</span>`;
+  const nextTxt = sk => { const k = tiers[sk.id], left = need(k) - sk.count(st); return `${left} more for ${titleName(sk, k)}`; };
+  $("titleMini").innerHTML = CONTENT.skills.map((sk, i) => `<li>${badge(sk, i)}<span class="t"><b>${tiers[sk.id] ? esc(titleName(sk, tiers[sk.id]-1)) : "No title yet"}</b><small>${esc(sk.name)} · ${esc(nextTxt(sk))}</small></span></li>`).join("");
+  $("skillList").innerHTML = CONTENT.skills.map((sk, i) => {
+    const k = tiers[sk.id], c = sk.count(st), from = k ? need(k-1) : 0, to = need(k);
+    const ladder = Array.from({length: Math.max(k + 1, sk.titles.length)}, (_, j) => `<span class="${j < k ? "got" : ""}">${esc(titleName(sk, j))}</span>`).join("");
+    return `<div class="sk"><div class="head">${badge(sk, i)}<span class="t"><b>${k ? esc(titleName(sk, k-1)) : "No title yet"}</b><small>${esc(sk.name)}</small></span></div>
+      <div class="built"><svg class="i"><use href="#i-tick"/></svg><span>Skill: ${esc(sk.built)}</span></div>
+      <div class="bar"><i style="width:${Math.round((c - from) * 100 / (to - from))}%"></i></div>
+      <div class="next"><b>Next: ${esc(titleName(sk, k))}.</b> ${to - c} to go: ${esc(sk.unit)}.</div>
+      <div class="ladder">${ladder}</div></div>`;
+  }).join("");
+  $("chalList").innerHTML = CONTENT.challenges.map(c => {
+    const sk = CONTENT.skills.find(x => x.id === c.skill);
+    if (tiers[c.skill] < c.tier) return `<div class="chal locked"><span class="lk"></span><span>Unlocks when you become ${esc(aOrAn(titleName(sk, c.tier-1)))}</span></div>`;
+    return `<label class="chal"><input type="checkbox" data-chal="${c.id}" ${P().challenges[c.id] ? "checked" : ""}><span>${esc(c.text)}</span></label>`;
+  }).join("");
+  // personal bests
+  $("pBest").textContent = "Best " + (bestPace() ? bestPace() + "%" : "–");
+  $("cBest").textContent = "Best " + (bestClarity() ? bestClarity() + "/5" : "–");
+  $("bBest").textContent = P().beatBest || 0;
+  // parent
+  const m = mine().slice().reverse();
+  const li = l => `<li><span>${esc(describe(l))}${l.xp ? ` <b>+${l.xp}</b>` : ""}</span><span class="note">${when(l.t)}</span></li>`;
+  $("sHist").innerHTML = m.slice(0,20).map(li).join("") || `<li><span class="note">Nothing yet.</span></li>`;
+  const cl = m.filter(l => l.type === "clarity"), pc = m.filter(l => l.type === "pace");
   const avg = a => a.length ? (a.reduce((x,y)=>x+y,0)/a.length) : null;
   const fmt = (v, s="") => v == null ? "–" : (Math.round(v*10)/10) + s;
   $("sStats").innerHTML = [
     [n, "day streak"],
     [cl.length, "clarity checks"],
     [fmt(avg(cl.slice(0,7).map(l => l.r2 - l.r1))), "avg rating gain (last 7)"],
-    [fmt(avg(pc.slice(0,7).map(l => l.inZone)), "%"), "time in green zone (last 7)"]
+    [fmt(avg(pc.slice(0,7).map(l => l.inZone)), "%"), "time in green zone (last 7)"],
+    [earned, "titles earned (each one is a skill)"],
+    [Object.values(P().challenges).filter(Boolean).length, "real-world challenges done"]
   ].map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
   const z = P().zone; $("sZoneTxt").textContent = `Current zone: ${z.lo.toFixed(1)}–${z.hi.toFixed(1)} beats per second`;
 }
+document.addEventListener("change", e => {
+  const c = e.target.closest("[data-chal]");
+  if (c) { P().challenges[c.dataset.chal] = c.checked; save(); refresh(); }
+});
+const xpList = items => items.map(it => it.win
+  ? `<li class="win"><b>${esc(it.win)}</b><span class="built"><svg class="i"><use href="#i-tick"/></svg><span>Skill built: ${esc(it.built)}</span></span></li>`
+  : `<li><span>${esc(it[0])}</span><b>${esc(it[1])}</b></li>`).join("");
 
 /* ---------- microphone ---------- */
 let ac = null, stream = null;
@@ -355,33 +672,36 @@ const pick = a => a[Math.floor(Math.random()*a.length)];
 function cReset(){
   Object.assign(C, {take:1, r1:0, r2:0, fix:"", starred:false, blob2:null});
   $("cPrompt").textContent = pick(CONTENT.lines);
-  $("cTakeLabel").textContent = "Take 1";
-  $("cStep1").classList.remove("hide"); $("cRate1").classList.add("hide"); $("cRate2").classList.add("hide");
-  $("cGo2").disabled = true; $("cDone").disabled = true; $("cMsg").textContent = ""; $("cStar").textContent = "Keep take 2";
+  $("cTakeLabel").textContent = "TAKE 1";
+  $("cStep1").classList.remove("hide"); $("cRate1").classList.add("hide"); $("cRate2").classList.add("hide"); $("cResult").classList.add("hide");
+  $("cGo2").disabled = true; $("cDone").disabled = true; $("cStar").textContent = "Keep take 2";
+  $("cTipRow").classList.add("hide");
   renderRates(); renderFix();
 }
 function renderRates(){
   for (const [id, k] of [["cR1","r1"],["cR2","r2"]])
-    $(id).innerHTML = [1,2,3,4,5].map(n => `<button data-r="${k}" data-n="${n}" aria-pressed="${C[k]===n}">${n}</button>`).join("");
+    $(id).innerHTML = [1,2,3,4,5].map(n => `<button data-r="${k}" data-n="${n}" aria-pressed="${C[k]===n}" aria-label="${n} out of 5">${n}</button>`).join("");
 }
 function renderFix(){ $("cFix").innerHTML = CONTENT.fixes.map(f => `<button data-fix="${esc(f)}" aria-pressed="${C.fix===f}">${esc(f)}</button>`).join(""); }
 document.addEventListener("click", e => {
   const r = e.target.closest("[data-r]");
   if (r) { C[r.dataset.r] = +r.dataset.n; renderRates(); $("cGo2").disabled = !(C.r1 && C.fix); $("cDone").disabled = !C.r2; }
   const f = e.target.closest("[data-fix]");
-  if (f) { C.fix = f.dataset.fix; renderFix(); $("cGo2").disabled = !(C.r1 && C.fix); }
+  if (f) { C.fix = f.dataset.fix; renderFix(); $("cGo2").disabled = !(C.r1 && C.fix);
+    $("cTip").textContent = CONTENT.fixTips[C.fix] || ""; $("cTipRow").classList.remove("hide"); }
 });
 $("cNew").onclick = cReset;
+$("cAgain").onclick = cReset;
 $("cRec").onclick = async () => {
   if (C.rec) { C.rec.stop(); return; }
   let s; try { s = await mic(); } catch(err) { return micError(err, $("cTimer")); }
   const chunks = [], mr = new MediaRecorder(s), an = analyser(s), t0 = Date.now();
   C.rec = mr; $("cRec").textContent = "Stop"; $("cRec").classList.add("rec");
   let raf;
-  const tick = () => { const d = an.db(); $("cLevel").style.width = Math.max(0, Math.min(100, (d+60)*1.8)) + "%";
+  const tickR = () => { const d = an.db(); $("cLevel").style.width = Math.max(0, Math.min(100, (d+60)*1.8)) + "%";
     const sec = (Date.now()-t0)/1000; $("cTimer").textContent = sec.toFixed(0) + "s";
-    if (sec > 20) mr.stop(); else raf = requestAnimationFrame(tick); };
-  tick();
+    if (sec > 20) mr.stop(); else raf = requestAnimationFrame(tickR); };
+  tickR();
   mr.ondataavailable = e => chunks.push(e.data);
   mr.onstop = () => {
     cancelAnimationFrame(raf); an.stop(); micOff(); C.rec = null;
@@ -394,7 +714,7 @@ $("cRec").onclick = async () => {
   mr.start();
 };
 $("cGo2").onclick = () => {
-  C.take = 2; $("cTakeLabel").textContent = "Take 2: " + C.fix.toLowerCase();
+  C.take = 2; $("cTakeLabel").textContent = "TAKE 2: " + C.fix.toUpperCase();
   $("cRate1").classList.add("hide"); $("cStep1").classList.remove("hide");
 };
 $("cStar").onclick = () => {
@@ -403,36 +723,43 @@ $("cStar").onclick = () => {
   $("cStar").textContent = "Kept ★";
 };
 $("cDone").onclick = () => {
-  logIt("clarity", {r1:C.r1, r2:C.r2, fix:C.fix});
-  const g = C.r2 - C.r1;
-  $("cMsg").textContent = g > 0 ? `Up ${g}. That's the fix working.` : g === 0 ? "Same score. Try the fix a bit bigger next time." : "Tricky one. Every take still counts.";
-  $("cDone").disabled = true;
-  setTimeout(cReset, 2500);
+  const g = C.r2 - C.r1, X = CONTENT.xp;
+  const xp = X.clarity + (g > 0 ? X.clarityImproved : 0);
+  const items = [["Clarity Check finished", "+" + X.clarity]];
+  if (g > 0) items.push([`Take 2 rated higher (${C.r1} → ${C.r2})`, "+" + X.clarityImproved]);
+  const news = logIt("clarity", {r1:C.r1, r2:C.r2, fix:C.fix, xp});
+  $("cMsg").textContent = g > 0 ? `Up ${g}. "${C.fix}" is working for you.` : g === 0 ? `Same score. Try "${C.fix.toLowerCase()}" a bit bigger next time.` : "Tricky one. Every take still counts.";
+  $("cXp").innerHTML = xpList(items.concat(news));
+  $("cRate2").classList.add("hide"); $("cResult").classList.remove("hide");
+  $("cResult").scrollIntoView({block:"nearest"});
 };
 
 /* ---------- Snail to Rocket (syllable-rate estimate) ---------- */
 const MAXR = 8; // beats per second at the rocket end
 const PACE = {on:false, an:null, raf:0, calib:false};
+const PAD = 50;
 function placeZone(){
-  const z = P().zone, w = $("pZone").parentElement.clientWidth - 88;
-  $("pZone").style.left = (44 + w*z.lo/MAXR) + "px"; $("pZone").style.width = (w*(z.hi - z.lo)/MAXR) + "px";
+  const z = P().zone, w = $("pZone").parentElement.clientWidth - PAD*2;
+  $("pZone").style.left = (PAD + w*z.lo/MAXR) + "px"; $("pZone").style.width = (w*(z.hi - z.lo)/MAXR) + "px";
 }
-function setNeedle(r){ const w = $("pZone").parentElement.clientWidth - 88; $("pNeedle").style.left = (44 + w*Math.min(r, MAXR)/MAXR) + "px"; }
+function setNeedle(r){ const w = $("pZone").parentElement.clientWidth - PAD*2; $("pNeedle").style.left = (PAD + w*Math.min(r, MAXR)/MAXR) + "px"; }
 function renderPassage(){
   const t = pick(CONTENT.passages);
   $("pText").innerHTML = esc(t).replace(/([.,?!])/g, "<mark>$1</mark>");
 }
 $("pNew").onclick = renderPassage;
+function setStatus(txt, good){ $("pWord").textContent = txt; $("pWord").classList.toggle("good", !!good); }
+function setGoBtn(on){ $("pGo").classList.toggle("rec", on); $("pGo").querySelector("span").textContent = on ? "STOP" : "START"; }
 async function paceStart(calib){
   let s; try { s = await mic(); } catch(err) { return micError(err, $("pWord")); }
   go("pace"); // safe: paceStop(false) only acts when running
   Object.assign(PACE, {on:true, calib, an: analyser(s)});
-  $("pGo").textContent = "Stop"; $("pGo").classList.add("rec"); $("pResult").classList.add("hide");
-  $("pWord").textContent = calib ? "Calibrating: read calmly" : "Go!";
+  setGoBtn(true); $("pResult").classList.add("hide");
+  setStatus(calib ? "CALIBRATING: READ CALMLY" : "GO!");
   // detector state
   let floor = -60, env = -90, rising = false, peak = -90, lastPeak = 0, peaks = [];
   let voiced = [], silentSince = 0, talkedYet = false, pauses = 0, samples = 0, inZone = 0, sumRate = 0, rateN = 0;
-  const t0 = performance.now(); let prev = t0; let rs = 0;
+  const t0 = performance.now(); let prev = t0; let rs = 0, lastUi = 0;
   const step = () => {
     if (!PACE.on) return;
     const now = performance.now(), d = PACE.an.db();
@@ -460,8 +787,11 @@ async function paceStart(calib){
       setNeedle(r); samples++; sumRate += r; rateN++;
       const z = P().zone;
       if (r >= z.lo && r <= z.hi) inZone++;
-      if (!PACE.calib) $("pWord").textContent = r < z.lo ? "Snail. Pick it up a bit" : r > z.hi ? "Rocket! Ease off" : "Just right";
+      if (!PACE.calib) r < z.lo ? setStatus("SNAIL. PICK IT UP A BIT") : r > z.hi ? setStatus("ROCKET! EASE OFF") : setStatus("JUST RIGHT!", true);
     }
+    if (now - lastUi > 500) { lastUi = now;
+      $("pLiveZone").textContent = (samples ? Math.round(inZone*100/samples) : 0) + "% in zone";
+      $("pLivePause").textContent = pauses + (pauses === 1 ? " breath" : " breaths"); }
     if (PACE.calib && now - t0 > 20000) return paceStop(true);
     PACE.raf = requestAnimationFrame(step);
   };
@@ -471,42 +801,63 @@ async function paceStart(calib){
 function paceStop(show){
   if (!PACE.on) return;
   PACE.on = false; cancelAnimationFrame(PACE.raf); PACE.an.stop(); micOff();
-  $("pGo").textContent = "Start"; $("pGo").classList.remove("rec");
+  setGoBtn(false);
   const res = PACE.finish();
-  if (!show) { $("pWord").textContent = "Ready"; return; }
+  if (!show) { setStatus("READY"); return; }
   if (PACE.calib) {
-    if (res.avg < 1) { $("pWord").textContent = "Didn't catch enough. Try again somewhere quieter."; return; }
+    if (res.avg < 1) { setStatus("DIDN'T CATCH ENOUGH. TRY SOMEWHERE QUIETER."); return; }
     const lo = Math.max(1.5, res.avg*0.85), hi = Math.min(7, res.avg*1.15);
-    P().zone = {lo, hi}; logIt("calibrate", {lo, hi}); placeZone();
-    $("pWord").textContent = "Green zone set"; go("parent"); return;
+    P().zone = {lo, hi}; S.log.push({t:Date.now(), p:S.active, type:"calibrate", lo, hi}); save(); refresh(); placeZone();
+    setStatus("GREEN ZONE SET"); go("parent"); return;
   }
-  if (res.secs < 5) { $("pWord").textContent = "Ready"; return; }
-  logIt("pace", {inZone: res.inZone, pauses: res.pauses, avg: Math.round(res.avg*10)/10});
-  $("pWord").textContent = "Nice run";
-  $("pStats").innerHTML = [[res.inZone + "%", "time in the zone"], [res.pauses, "real pauses"], [Math.round(res.secs) + "s", "talking time"]]
+  if (res.secs < 5) { setStatus("READY"); return; }
+  const X = CONTENT.xp, prevBest = bestPace();
+  const zoneXp = Math.floor(res.inZone/10) * X.pacePerTenPct, breathXp = res.pauses >= 5 ? X.paceBreaths : 0;
+  const xp = X.paceBase + zoneXp + breathXp;
+  const items = [["Reading finished", "+" + X.paceBase], [`${res.inZone}% in the zone`, "+" + zoneXp]];
+  if (breathXp) items.push([`${res.pauses} real breaths`, "+" + breathXp]);
+  const news = logIt("pace", {inZone: res.inZone, pauses: res.pauses, avg: Math.round(res.avg*10)/10, xp});
+  if (res.inZone > prevBest && prevBest > 0) news.unshift([`New personal best: ${res.inZone}%`, ""]);
+  setStatus("NICE RUN", true);
+  $("pLiveZone").textContent = res.inZone + "% in zone"; $("pLivePause").textContent = res.pauses + (res.pauses === 1 ? " breath" : " breaths");
+  $("pStats").innerHTML = [[res.inZone + "%", "time in the zone"], [res.pauses, "real breaths"], [Math.round(res.secs) + "s", "talking time"]]
     .map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
   $("pMsg").textContent = res.inZone >= 60 ? "Smooth. That's a pace people can follow." : "Good start. Try a breath at every yellow mark.";
+  $("pXp").innerHTML = xpList(items.concat(news));
   $("pResult").classList.remove("hide");
+  $("pResult").scrollIntoView({block:"nearest"});
 }
 $("pGo").onclick = () => PACE.on ? paceStop(true) : paceStart(false);
 $("sCal").onclick = () => { go("pace"); paceStart(true); };
 addEventListener("resize", () => { placeZone(); });
 
 /* ---------- Beat Tap ---------- */
-const B = {word:null, taps:0, score:0};
-function bNext(){ B.word = pick(CONTENT.words); B.taps = 0; $("bWord").textContent = B.word[0]; $("bDots").textContent = ""; $("bMsg").textContent = ""; }
-$("bTap").addEventListener("pointerdown", e => { e.preventDefault(); B.taps++; $("bDots").textContent = "●".repeat(B.taps); });
-$("bClear").onclick = () => { B.taps = 0; $("bDots").textContent = ""; $("bMsg").textContent = ""; };
-$("bSkip").onclick = bNext;
+const B = {word:null, taps:0, score:0, run:0};
+function dots(){ $("bDots").innerHTML = "<i></i>".repeat(B.taps); }
+function bNext(){ $("bXp").innerHTML = ""; B.word = pick(CONTENT.words); B.taps = 0; $("bWord").textContent = B.word[0]; dots(); $("bMsg").textContent = ""; }
+$("bTap").addEventListener("pointerdown", e => { e.preventDefault(); B.taps++; dots(); });
+$("bClear").onclick = () => { B.taps = 0; dots(); $("bMsg").textContent = ""; };
+$("bSkip").onclick = () => { B.run = 0; $("bRun").textContent = 0; bNext(); };
 $("bCheck").onclick = () => {
-  if (B.taps === B.word[1]) { B.score++; $("bScore").textContent = B.score; $("bMsg").textContent = `Yes! ${B.word[1]} beats.`;
-    if (B.score % 5 === 0) logIt("beat", {score: B.score}); setTimeout(bNext, 1200); }
-  else $("bMsg").textContent = B.taps < B.word[1] ? "Missed a beat. Say it slower and try again." : "One too many. Say it slower and try again.";
+  if (B.taps === B.word[1]) {
+    B.score++; B.run++; $("bScore").textContent = B.score; $("bRun").textContent = B.run;
+    let extra = "", wait = 1200;
+    if (B.run > (P().beatBest || 0)) { P().beatBest = B.run; save(); $("bBest").textContent = B.run; }
+    if (B.score % 5 === 0) {
+      const news = logIt("beat", {score: B.score, xp: CONTENT.xp.beatPerFive});
+      extra = ` +${CONTENT.xp.beatPerFive} XP for 5 words.`;
+      $("bXp").innerHTML = xpList(news); wait = news.length ? 5000 : 2200;
+    } else refresh();
+    $("bMsg").textContent = `Yes! ${B.word[1]} beats.` + extra;
+    setTimeout(bNext, wait);
+  }
+  else { B.run = 0; $("bRun").textContent = 0;
+    $("bMsg").textContent = B.taps < B.word[1] ? "Missed a beat. Say it slower and try again." : "One too many. Say it slower and try again."; }
 };
 
 /* ---------- Parent settings ---------- */
 $("sName").value = P().name; $("sKeep").value = String(P().keepDays); $("sCam").checked = P().cameraOn;
-$("sName").oninput = e => { P().name = e.target.value; save(); };
+$("sName").oninput = e => { P().name = e.target.value; save(); refresh(); };
 $("sKeep").onchange = e => { P().keepDays = +e.target.value; save(); clipsPrune(); };
 $("sCam").onchange = e => { P().cameraOn = e.target.checked; save(); };
 $("sExport").onclick = () => {
