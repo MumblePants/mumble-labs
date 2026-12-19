@@ -6,4 +6,6 @@ Open it here: https://mumblepants.github.io/mumble-labs/
 
 Everything runs on the device. There are no accounts, ads or tracking, and recordings never leave the phone.
 
-The Outfit font in `fonts/` is used under the SIL Open Font License (see `fonts/OFL.txt`).
+The Outfit font (`fonts/OFL.txt`) and the Lilita One font (`fonts/OFL-LilitaOne.txt`) in `fonts/` are used under the SIL Open Font License.
+
+Design rule: no sounds, confetti, flashing effects or random rewards. Every reward is earned, fixed and shown in advance.
